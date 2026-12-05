@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#143b32">
+  <meta name="description" content="A simple household expense book for the whole family.">
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--green:#143b32;--green2:#1e5949;--mint:#e4eee8;--gold:#d9b878;--ink:#202b27;--muted:#77817b;--paper:#f5f4ef;--card:#fffefa;--line:#e8e7df;--red:#b84d42;--shadow:0 14px 38px rgba(28,47,39,.07)}
+*{box-sizing:border-box}html{background:var(--paper);scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:'DM Sans',system-ui,-apple-system,sans-serif;background:var(--paper);-webkit-font-smoothing:antialiased}button,input,select,textarea{font:inherit}button{cursor:pointer}.app-shell{max-width:1140px;margin:0 auto;min-height:100vh;padding-bottom:104px}.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 38px;background:rgba(245,244,239,.94);border-bottom:1px solid rgba(222,222,211,.8);position:sticky;top:0;z-index:15;backdrop-filter:blur(16px)}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:41px;height:41px;border-radius:14px;background:var(--green);display:grid;place-items:center;box-shadow:0 5px 14px rgba(20,59,50,.17)}.brand-mark img{width:100%;height:100%;object-fit:cover;border-radius:inherit}.brand-name{font-family:Manrope,sans-serif;font-size:17px;font-weight:800;letter-spacing:-.5px}.brand-sub{font-size:11px;color:var(--muted);margin-top:1px}.top-actions{display:flex;align-items:center;gap:13px}.icon-btn{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:var(--card);position:relative;color:var(--green);font-size:20px}.icon-btn .dot{position:absolute;width:7px;height:7px;border:1px solid white;background:#c58b4a;border-radius:50%;right:8px;top:7px}.bell{font-size:21px}.profile-chip{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:24px;padding:5px 12px 5px 5px;font-size:12px;font-weight:700;color:var(--ink)}.avatar{width:29px;height:29px;border-radius:50%;background:#e6ede7;color:var(--green);display:grid;place-items:center;font-size:12px;font-weight:800}.chevron{font-size:15px;color:var(--muted);margin-left:3px}main{padding:32px 38px 30px}.page{display:none;animation:fade .22s ease}.page.active{display:block}@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}h1,h2,h3,p{margin-top:0}h1{font-family:Manrope,sans-serif;font-size:31px;letter-spacing:-1.25px;margin-bottom:5px;color:#172922}h2{font-family:Manrope,sans-serif;font-size:19px;letter-spacing:-.45px;margin:0 0 4px}h3{font-family:Manrope,sans-serif;font-size:15px;margin:0 0 4px;letter-spacing:-.3px}.muted{color:var(--muted);margin:0}.small{font-size:12px}.eyebrow{font-size:9px;font-weight:800;letter-spacing:1.35px;color:#7b897f;margin:0 0 8px}.welcome-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.welcome-row h1{font-size:30px}.sync-pill{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #dce6de;border-radius:30px;background:#eef4ef;color:#39634e;font-size:10px;font-weight:700;white-space:nowrap}.status-dot{width:7px;height:7px;border-radius:50%;background:#71a77d}.hero-card{background:linear-gradient(115deg,#143b32,#1d5544 72%,#28614d);border-radius:23px;color:#fff;padding:27px 30px 23px;box-shadow:0 15px 30px rgba(20,59,50,.13);position:relative;overflow:hidden;margin-bottom:30px}.hero-card:after{content:"";position:absolute;width:300px;height:300px;border:1px solid rgba(255,255,255,.08);border-radius:50%;right:-100px;top:-190px;box-shadow:0 0 0 30px rgba(255,255,255,.025),0 0 0 65px rgba(255,255,255,.02)}.hero-top{display:flex;align-items:flex-start;justify-content:space-between;position:relative;z-index:1}.hero-label{font-size:9px;letter-spacing:1.3px;color:#c2d2ca;font-weight:800;margin-bottom:10px}.hero-amount{font-family:Manrope,sans-serif;font-size:36px;font-weight:800;letter-spacing:-1.5px}.hero-caption{font-size:11px;color:#c6d6ce;margin:5px 0 22px}.hero-icon{width:46px;height:46px;border:1px solid rgba(255,255,255,.22);border-radius:15px;display:grid;place-items:center;color:#e3c58c;font-size:27px}.budget-line{position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.16);padding-top:14px}.budget-meta,.budget-foot{display:flex;justify-content:space-between;font-size:10px;color:#c8d8d0}.budget-meta strong{font-size:10px;color:#fff}.progress-track{height:6px;border-radius:10px;background:rgba(255,255,255,.16);margin:9px 0 7px;overflow:hidden}.progress-fill{height:100%;width:0;background:var(--gold);border-radius:10px;transition:width .3s}.budget-foot{color:#e5eee9}.section-heading{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px}.text-btn{background:none;border:0;color:var(--green2);font-weight:700;font-size:11px;padding:7px 0}.text-btn span{font-size:16px;vertical-align:-1px;margin-left:2px}.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:29px}.quick-card{min-height:117px;text-align:left;border:1px solid var(--line);border-radius:17px;background:var(--card);padding:15px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;box-shadow:0 4px 14px rgba(30,43,36,.025);transition:.18s}.quick-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.quick-icon{height:35px;width:35px;border-radius:11px;display:grid;place-items:center;font-size:19px;margin-bottom:5px}.quick-card strong{font-size:12px}.quick-card small{font-size:10px;color:var(--muted)}.grocery .quick-icon{background:#eff2e6}.milk .quick-icon{background:#e9f0f8}.fuel .quick-icon{background:#f5eee3}.shopping .quick-icon{background:#f4eaf0}.category-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:31px}.category-tile{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px 15px}.category-tile-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}.category-symbol{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:#eef1eb;font-size:15px}.category-tile .pct{font-size:10px;color:var(--muted)}.category-tile strong{font-size:14px;display:block}.category-tile small{font-size:10px;color:var(--muted)}.mini-track{height:4px;border-radius:8px;background:#eeeee8;margin-top:10px;overflow:hidden}.mini-track span{display:block;height:100%;border-radius:8px;background:#8aa894}.recent-heading{margin-bottom:13px}.activity-card,.activity-list,.audit-list{border:1px solid var(--line);background:var(--card);border-radius:17px;overflow:hidden}.activity-row{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid #efeee8}.activity-row:last-child{border-bottom:0}.entry-symbol{width:38px;height:38px;border-radius:12px;background:#eef2eb;display:grid;place-items:center;font-size:18px;flex:none}.entry-main{min-width:0;flex:1}.entry-main strong{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.entry-main small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.entry-amount{text-align:right;white-space:nowrap}.entry-amount strong{font-size:12px;display:block}.entry-amount small{font-size:9px;color:var(--muted);display:block;margin-top:4px}.demo-note{display:flex;align-items:flex-start;gap:9px;background:#f0eee5;color:#6d6c5c;border-radius:12px;padding:12px 13px;font-size:10px;line-height:1.5;margin-top:16px}.demo-note span:first-child{font-size:14px;color:#947b4d}.page-heading{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:24px}.page-heading h1{margin-bottom:5px}.page-heading .muted{font-size:12px}.round-action{width:39px;height:39px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--green);font-size:20px}.report-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:17px}.report-controls label,.settings-card label,.field-label{font-size:10px;color:#69776f;font-weight:700;display:block}.report-controls select,.settings-card input,.field-input,.field-select,.filter-row input,.filter-row select,.field-textarea{width:100%;height:43px;margin-top:7px;border:1px solid var(--line);border-radius:11px;padding:0 12px;background:var(--card);outline:0;color:var(--ink);font-size:12px}.report-controls select:focus,.settings-card input:focus,.field-input:focus,.field-select:focus,.filter-row input:focus{border-color:#89a695;box-shadow:0 0 0 3px rgba(86,133,106,.1)}.compare-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:16px}.stat-card{padding:15px 16px;border:1px solid var(--line);background:var(--card);border-radius:15px}.stat-card span{font-size:10px;color:var(--muted);display:block;margin-bottom:8px}.stat-card strong{font-family:Manrope,sans-serif;font-size:18px;letter-spacing:-.5px}.stat-card small{display:block;font-size:9px;color:var(--muted);margin-top:5px}.stat-card.up strong{color:#b45f45}.stat-card.down strong{color:#4d8060}.report-panel{border:1px solid var(--line);border-radius:17px;background:var(--card);padding:18px 19px;margin-bottom:14px}.panel-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.panel-heading p{margin:0}.tag{background:#eef2eb;border-radius:20px;color:#52705d;padding:5px 9px;font-size:9px;font-weight:800}.month-bars{display:grid;grid-template-columns:1fr 1fr;gap:14px}.month-bar{display:flex;flex-direction:column;gap:7px}.month-bar-label{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}.bar-track{height:11px;background:#eeefe9;border-radius:10px;overflow:hidden}.bar-track span{height:100%;display:block;border-radius:10px;background:#729781}.month-bar.current .bar-track span{background:var(--green2)}.compare-tabs{display:flex;gap:6px;padding:4px;background:#f2f2ec;border-radius:11px;margin-bottom:13px}.compare-tabs button{border:0;background:transparent;color:#748077;border-radius:8px;padding:8px 11px;font-size:10px;font-weight:700;flex:1}.compare-tabs button.selected{background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.05);color:var(--green)}.comparison-row{padding:11px 0;border-bottom:1px solid #efeee8;display:flex;align-items:center;justify-content:space-between;gap:10px}.comparison-row:last-child{border-bottom:0}.comparison-row strong{font-size:11px;display:block}.comparison-row small{display:block;font-size:9px;color:var(--muted);margin-top:4px}.comparison-right{text-align:right;white-space:nowrap}.comparison-right strong{font-size:11px}.delta{font-size:9px;color:#9b6547}.delta.good{color:#4d8060}.empty-state{text-align:center;color:var(--muted);padding:25px 12px;font-size:11px}.breakdown-row{display:flex;align-items:center;gap:10px;margin:13px 0}.breakdown-row .cat-name{width:78px;font-size:10px;color:#5e6c63}.breakdown-row .break-track{flex:1;height:7px;background:#efefe9;border-radius:9px;overflow:hidden}.breakdown-row .break-track span{display:block;height:100%;background:#819f8b;border-radius:9px}.breakdown-row strong{width:76px;text-align:right;font-size:10px}.filter-row{display:grid;grid-template-columns:1fr 155px;gap:9px;margin-bottom:14px}.filter-row input,.filter-row select{margin:0;height:43px}.activity-list{margin-bottom:23px}.activity-list .activity-row{cursor:pointer}.activity-list .activity-row:hover{background:#fafaf5}.audit-heading{margin:0 0 12px}.audit-row{padding:11px 14px;border-bottom:1px solid #efeee8;display:flex;gap:10px;align-items:flex-start}.audit-row:last-child{border-bottom:0}.audit-mark{width:26px;height:26px;border-radius:9px;background:#edf2ec;color:#4e785d;display:grid;place-items:center;font-size:12px;flex:none}.audit-text{font-size:10px;line-height:1.5}.audit-text strong{font-size:10px}.audit-text small{display:block;color:var(--muted);font-size:9px;margin-top:2px}.settings-card{border:1px solid var(--line);border-radius:17px;background:var(--card);padding:18px;margin-bottom:13px}.settings-title{display:flex;align-items:center;gap:10px;margin-bottom:17px}.settings-title>div{flex:1}.settings-icon{width:34px;height:34px;border-radius:11px;background:#edf2eb;color:var(--green);display:grid;place-items:center;font-size:17px}.settings-card>label{margin-bottom:12px}.settings-card>label:last-child{margin-bottom:0}.settings-card input{margin-bottom:0}.two-inputs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.helper{font-size:9px;line-height:1.5;color:var(--muted);margin:10px 0 0}.warning-text{color:#8d7854}.small-outline{border:1px solid #dce5dd;background:#fff;border-radius:9px;color:var(--green);font-size:10px;font-weight:700;padding:8px 10px}.members-list{display:flex;flex-direction:column;gap:8px}.member-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #f0efe9}.member-row:first-child{border-top:0}.member-row .avatar{width:31px;height:31px}.member-row strong{font-size:11px}.member-row small{display:block;color:var(--muted);font-size:9px;margin-top:2px}.member-row .member-role{margin-left:auto;color:#6f7d73;font-size:9px;background:#f0f2ec;border-radius:20px;padding:5px 8px}.export-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.export-button{border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px 5px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--green)}.export-button b{font-size:12px}.export-button span{font-size:9px;color:var(--muted)}.danger-zone{border-color:#eedbd7}.danger-zone .settings-icon{background:#f7ebe8;color:var(--red)}.danger-button{border:1px solid #e7c9c4;border-radius:10px;background:#fff8f6;color:var(--red);font-size:10px;font-weight:700;padding:10px 13px}.version-note{text-align:center;color:#9a9f98;font-size:9px;padding:8px}.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:20;width:min(100%,1140px);height:77px;background:rgba(255,254,250,.96);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-around;padding:6px 26px max(6px,env(safe-area-inset-bottom));backdrop-filter:blur(18px)}.nav-item{width:75px;height:55px;background:transparent;border:0;color:#9a9f98;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px}.nav-item span{font-size:20px;line-height:22px}.nav-item small{font-size:9px;font-weight:700}.nav-item.active{color:var(--green)}.nav-item.plus-nav{height:52px;width:52px;border-radius:19px;background:var(--green);color:#fff;box-shadow:0 7px 16px rgba(20,59,50,.25);transform:translateY(-12px)}.nav-item.plus-nav span{font-size:31px;font-weight:400;line-height:1}.overlay{position:fixed;inset:0;background:rgba(15,27,22,.44);z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:20px 12px 0;backdrop-filter:blur(3px)}.overlay[hidden]{display:none}.bottom-sheet{width:min(100%,590px);max-height:min(88vh,780px);overflow:auto;background:#fbfaf6;border-radius:24px 24px 0 0;padding:10px 22px max(25px,env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.17);animation:sheetup .22s ease}.sheet-handle{width:40px;height:4px;border-radius:9px;background:#d8d9d1;margin:0 auto 18px}.sheet-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:17px}.sheet-head h2{font-size:20px}.close-btn{width:31px;height:31px;border-radius:50%;border:0;background:#eeefe9;color:#68746b;font-size:21px;line-height:1}.add-options{display:grid;grid-template-columns:1fr 1fr;gap:9px}.add-option{border:1px solid var(--line);border-radius:14px;background:#fff;padding:13px;display:flex;align-items:center;gap:11px;text-align:left}.add-option .quick-icon{margin:0;flex:none}.add-option strong{font-size:11px;display:block}.add-option small{font-size:9px;color:var(--muted);display:block;margin-top:3px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-grid .full{grid-column:1/-1}.form-actions{display:flex;gap:9px;margin-top:17px}.primary-btn,.secondary-btn{height:45px;border-radius:12px;padding:0 17px;font-size:11px;font-weight:800}.primary-btn{border:0;background:var(--green);color:#fff;flex:1}.secondary-btn{border:1px solid var(--line);background:#fff;color:#65736a}.field-input,.field-select{height:44px}.field-textarea{height:72px;padding:11px;resize:vertical}.field-help{font-size:9px;color:var(--muted);margin-top:5px}.item-table{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;margin-top:11px}.item-table-head,.item-row{display:grid;grid-template-columns:1.3fr .55fr .8fr .35fr;gap:6px;padding:8px 9px;align-items:center}.item-table-head{background:#f0f2ec;color:#718076;font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}.item-row{border-top:1px solid #f0efe9}.item-row input,.item-row select{width:100%;min-width:0;border:1px solid #e8e8e1;background:#fff;border-radius:7px;height:32px;padding:0 6px;font-size:10px;color:var(--ink)}.remove-row{border:0;background:transparent;color:#ae6557;font-size:15px}.add-row-btn{border:0;background:transparent;color:var(--green2);font-size:10px;font-weight:800;padding:10px 0}.form-total{display:flex;justify-content:space-between;align-items:center;background:#edf2ec;padding:11px 13px;border-radius:11px;margin-top:12px;color:#536a5b;font-size:10px}.form-total strong{color:var(--green);font-family:Manrope,sans-serif;font-size:17px}.voice-panel{border:1px solid #dbe5dc;border-radius:16px;background:#f0f4ef;padding:15px;margin-bottom:14px}.voice-panel p{font-size:10px;color:#6f7c72;line-height:1.5;margin:0 0 10px}.voice-controls{display:flex;gap:8px;align-items:center}.voice-btn{height:42px;border:0;border-radius:12px;background:var(--green);color:#fff;font-size:11px;font-weight:800;padding:0 15px;display:flex;align-items:center;gap:7px}.voice-text{flex:1;height:42px;border:1px solid #dfe4da;border-radius:11px;padding:0 11px;min-width:0;background:white;font-size:10px}.voice-result{font-size:10px;background:#fff;border:1px solid #e4e8df;padding:9px 11px;border-radius:10px;margin-top:10px;color:#53685a;line-height:1.5}.toast{position:fixed;bottom:95px;left:50%;transform:translate(-50%,12px);background:#203c32;color:white;border-radius:12px;padding:11px 16px;font-size:11px;box-shadow:0 8px 20px rgba(0,0,0,.16);opacity:0;pointer-events:none;transition:.22s;z-index:100;max-width:calc(100% - 30px);text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}.empty-card{padding:32px 15px;text-align:center;color:var(--muted);font-size:11px}.empty-card strong{display:block;color:var(--ink);font-size:13px;margin-bottom:5px}
+@keyframes sheetup{from{transform:translateY(25px);opacity:.6}to{transform:translateY(0);opacity:1}}
+@media(max-width:720px){.app-shell{padding-bottom:100px}.topbar{height:65px;padding:0 17px}.brand-mark{width:37px;height:37px}.brand-name{font-size:15px}.brand-sub{font-size:10px}.profile-chip{padding:4px 9px 4px 4px;font-size:10px}.icon-btn{width:36px;height:36px}main{padding:24px 17px 22px}.welcome-row{align-items:flex-start;gap:12px}.welcome-row h1{font-size:25px}.welcome-row .muted{font-size:11px}.sync-pill{font-size:9px;padding:7px 8px;margin-top:4px}.hero-card{padding:22px 21px 19px;border-radius:19px}.hero-amount{font-size:31px}.hero-icon{width:40px;height:40px}.quick-grid{grid-template-columns:repeat(2,1fr);gap:9px}.quick-card{min-height:103px;padding:12px 13px}.category-summary{grid-template-columns:repeat(2,1fr);gap:8px}.category-tile{padding:12px}.category-tile strong{font-size:13px}.page-heading h1{font-size:27px}.compare-cards{grid-template-columns:1fr 1fr}.stat-card:last-child{grid-column:1/-1}.stat-card strong{font-size:16px}.report-panel{padding:15px 13px}.month-bars{gap:10px}.filter-row{grid-template-columns:1fr 120px}.bottom-nav{height:72px;padding-left:9px;padding-right:9px}.nav-item{width:62px}.nav-item.plus-nav{width:50px;height:50px}.bottom-sheet{padding-left:17px;padding-right:17px}.form-grid{gap:9px}.export-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:390px){main{padding-left:13px;padding-right:13px}.welcome-row{display:block}.sync-pill{margin-top:11px}.report-controls{grid-template-columns:1fr}.filter-row{grid-template-columns:1fr}.hero-amount{font-size:29px}.quick-grid{gap:8px}.add-options{gap:7px}.add-option{padding:10px}.add-option .quick-icon{width:31px;height:31px}.compare-tabs button{padding:8px 5px;font-size:9px}}
+.voice-home{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:#eef3ed;border:1px solid #dce8dc;border-radius:15px;padding:12px 15px;margin:-12px 0 29px;color:var(--green)}.voice-home-icon{width:37px;height:37px;display:grid;place-items:center;background:#fff;border-radius:11px;font-size:18px;flex:none}.voice-home span:nth-child(2){flex:1}.voice-home strong{display:block;font-size:11px}.voice-home small{display:block;font-size:9px;color:#78877c;margin-top:3px}.voice-home>b{font-size:20px}.switch{position:relative;display:inline-block;width:39px;height:22px;flex:none;margin:0!important}.switch input{opacity:0;width:0;height:0}.switch-slider{position:absolute;inset:0;border-radius:20px;background:#d9ded7;transition:.2s;cursor:pointer}.switch-slider:before{position:absolute;content:"";height:16px;width:16px;left:3px;top:3px;border-radius:50%;background:white;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.15)}.switch input:checked+.switch-slider{background:#2c7657}.switch input:checked+.switch-slider:before{transform:translateX(17px)}body.easy-mode h1{font-size:34px}body.easy-mode h2{font-size:22px}body.easy-mode .quick-card{min-height:130px;padding:17px}body.easy-mode .quick-card strong{font-size:14px}body.easy-mode .quick-card small{font-size:12px}body.easy-mode .voice-home{padding:16px}body.easy-mode .voice-home strong{font-size:14px}body.easy-mode .voice-home small{font-size:11px}body.easy-mode button{min-height:42px}body.easy-mode .nav-item.plus-nav{min-height:52px}
+@media(max-width:720px){.voice-home{margin-top:-15px;margin-bottom:25px}}
+.settings-card .switch{display:block;width:39px;height:22px;flex:none;margin:0!important}.settings-card .switch input{position:absolute;opacity:0!important;width:0!important;height:0!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+
+  
+.cloud-card{border:1px solid #d8e5db;background:linear-gradient(145deg,#fbfdf9,#f2f7f1)}
+.cloud-form-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+.cloud-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.cloud-wide{width:100%;margin-top:10px}
+.cloud-connected{display:flex;align-items:center;gap:10px;background:#e8f2e9;border-radius:12px;padding:12px;margin:12px 0}
+.cloud-connected strong,.cloud-connected small{display:block}.cloud-connected strong{font-size:12px;color:#244c36}.cloud-connected small{font-size:10px;color:#62786a;margin-top:3px}
+.cloud-live-dot{width:10px;height:10px;border-radius:50%;background:#41945c;box-shadow:0 0 0 5px rgba(65,148,92,.13);flex:none}
+.cloud-user-line{font-size:11px;color:#5c6b61;margin:8px 0}
+.cloud-separator{text-align:center;font-size:9px;font-weight:800;letter-spacing:1px;color:#8a978d;margin:17px 0 9px}
+.cloud-invite-box{border-top:1px solid #dce6dd;margin-top:13px;padding-top:13px}
+.invite-code{background:#fff;border:1px dashed #a9c2ae;border-radius:12px;padding:12px;margin-top:10px;text-align:center}
+.invite-code strong{display:block;font:800 22px Manrope,sans-serif;letter-spacing:3px;color:#174b37}
+.invite-code small{display:block;font-size:10px;color:#6d7b70;margin-top:7px}
+</style>
+  <title>Our Home</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark"><img src="data:image/png;base64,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" alt="Our Home logo"></div>
+        <div><div class="brand-name">Our Home</div><div class="brand-sub" id="householdLabel">Our family ledger</div></div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="notificationsBtn" aria-label="Notifications" title="Notifications"><span class="bell">♧</span><i class="dot"></i></button>
+        <button class="profile-chip" id="profileBtn" aria-label="Switch family member"><span class="avatar" id="profileAvatar">F</span><span id="profileName">Faseeh</span><span class="chevron">⌄</span></button>
+      </div>
+    </header>
+
+    <main id="mainContent">
+      <section class="page active" id="page-home">
+        <div class="welcome-row"><div><p class="eyebrow" id="todayLabel">SATURDAY, 5 DECEMBER</p><h1>Assalam-o-alaikum 👋</h1><p class="muted">Let’s keep the home accounts clear.</p></div><span class="sync-pill" id="connectionBadge"><span class="status-dot"></span> Offline-ready</span></div>
+        <div class="hero-card">
+          <div class="hero-top"><div><p class="hero-label">TOTAL SPENT THIS MONTH</p><div class="hero-amount" id="monthTotal">Rs 0</div><p class="hero-caption" id="monthChange">Your household spending at a glance</p></div><div class="hero-icon">⌂</div></div>
+          <div class="budget-line"><div class="budget-meta"><span>Monthly budget</span><strong id="budgetMeta">Rs 40,000</strong></div><div class="progress-track"><div class="progress-fill" id="budgetProgress"></div></div><div class="budget-foot"><span id="budgetUsed">0% used</span><span id="budgetRemaining">Rs 40,000 left</span></div></div>
+        </div>
+
+        <div class="section-heading"><div><h2>Quick add</h2><p class="muted small">Choose what you want to record</p></div><button class="text-btn" data-action="open-add">See all <span>›</span></button></div>
+        <div class="quick-grid">
+          <button class="quick-card grocery" data-add="grocery"><span class="quick-icon">🛒</span><strong>Grocery</strong><small>Items & bill</small></button>
+          <button class="quick-card milk" data-add="milk"><span class="quick-icon">🥛</span><strong>Milk</strong><small>Daily quantity</small></button>
+          <button class="quick-card fuel" data-add="fuel"><span class="quick-icon">⛽</span><strong>Petrol</strong><small>Bike / car</small></button>
+          <button class="quick-card shopping" data-add="shopping"><span class="quick-icon">🛍️</span><strong>Shopping</strong><small>Home & personal</small></button>
+        </div>
+
+        <button class="voice-home" data-action="voice"><span class="voice-home-icon">🎙️</span><span><strong>Bol kar add karein</strong><small>“Mene 500 ka chicken lia hai”</small></span><b>›</b></button>
+
+        <div class="section-heading"><div><h2>Spending snapshot</h2><p class="muted small">Where the money is going</p></div><button class="text-btn" data-page="reports">View report <span>›</span></button></div>
+        <div class="category-summary" id="categorySummary"></div>
+
+        <div class="section-heading recent-heading"><div><h2>Recent activity</h2><p class="muted small">Latest entries from the family</p></div><button class="text-btn" data-page="activity">View all <span>›</span></button></div>
+        <div class="activity-card" id="recentActivity"></div>
+        <div class="demo-note" id="demoNote"><span>ⓘ</span><span>Sample entries are shown so you can test reports. Go to <b>Settings → Reset demo data</b> when you start using it.</span></div>
+      </section>
+
+      <section class="page" id="page-reports">
+        <div class="page-heading"><div><p class="eyebrow">UNDERSTAND YOUR SPENDING</p><h1>Reports</h1><p class="muted">Compare months and spot price changes.</p></div><button class="round-action" data-action="export-menu" title="Export">⇩</button></div>
+        <div class="report-controls"><label>Compare month<select id="reportMonth"></select></label><label>Category<select id="reportCategory"><option value="all">All spending</option><option value="grocery">Grocery</option><option value="milk">Milk</option><option value="fuel">Petrol</option><option value="shopping">Shopping</option><option value="other">Other</option></select></label></div>
+        <div class="compare-cards" id="compareCards"></div>
+        <div class="report-panel"><div class="panel-heading"><div><h3>Monthly comparison</h3><p class="muted small" id="compareCaption">This month vs previous month</p></div><span class="tag">PKR</span></div><div id="monthBars" class="month-bars"></div></div>
+        <div class="report-panel"><div class="panel-heading"><div><h3>Item-by-item comparison</h3><p class="muted small">Same items, new items and items not bought</p></div></div><div class="compare-tabs" id="compareTabs"><button class="selected" data-compare="common">Common items</button><button data-compare="new">New this month</button><button data-compare="missing">Not bought</button></div><div id="itemComparison"></div></div>
+        <div class="report-panel"><div class="panel-heading"><div><h3>Category breakdown</h3><p class="muted small">Current selected month</p></div></div><div id="categoryBreakdown"></div></div>
+      </section>
+
+      <section class="page" id="page-activity">
+        <div class="page-heading"><div><p class="eyebrow">EVERY ENTRY, IN ONE PLACE</p><h1>Activity</h1><p class="muted">See who added or changed a record.</p></div><button class="round-action" data-action="export-menu">⇩</button></div>
+        <div class="filter-row"><input id="activitySearch" type="search" placeholder="Search chicken, petrol, milk…"><select id="activityFilter"><option value="all">All categories</option><option value="grocery">Grocery</option><option value="milk">Milk</option><option value="fuel">Petrol</option><option value="shopping">Shopping</option><option value="other">Other</option></select></div>
+        <div class="activity-list" id="activityList"></div>
+        <div class="section-heading audit-heading"><div><h2>Change history</h2><p class="muted small">Who added, edited or removed something</p></div></div>
+        <div class="audit-list" id="auditList"></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-heading"><div><p class="eyebrow">YOUR HOUSEHOLD, YOUR RULES</p><h1>Settings</h1><p class="muted">Set prices once. The app calculates for you.</p></div></div>
+        <div class="settings-card cloud-card"><div class="settings-title"><span class="settings-icon">↗</span><div><h3>Shared family cloud</h3><p class="muted small">One live ledger for every family phone</p></div></div>
+          <p class="helper">Connect a Supabase project once. Every family member then signs in with their own email and password. Changes appear on other connected phones in real time. Offline entries stay on this phone and sync after internet returns.</p>
+          <label>Supabase project URL<input id="cloudUrl" class="field-input" type="url" placeholder="https://your-project.supabase.co" autocapitalize="none" autocomplete="off"></label>
+          <label style="margin-top:10px">Supabase publishable key<input id="cloudPublishableKey" class="field-input" type="text" placeholder="sb_publishable_… or anon key" autocapitalize="none" autocomplete="off" spellcheck="false"></label>
+          <button class="primary-btn cloud-wide" id="cloudConnectBtn">Save project & connect</button><div id="cloudActions"></div>
+          <p class="helper warning-text">Only use a Supabase publishable key here. Never paste a service_role key or database password into the app. Run the included supabase-schema.sql first.</p>
+        </div>
+        <div class="settings-card"><div class="settings-title"><span class="settings-icon">⌂</span><div><h3>Household</h3><p class="muted small">Name and monthly spending limit</p></div></div><label>Household name<input id="settingHouse" type="text" value="Our family"></label><label>Monthly budget (Rs)<input id="settingBudget" type="number" min="0" step="100"></label></div>
+        <div class="settings-card"><div class="settings-title"><span class="settings-icon">☼</span><div><h3>Ammi-friendly mode</h3><p class="muted small">Bigger buttons and easier reading</p></div><label class="switch"><input id="settingEasyMode" type="checkbox"><span class="switch-slider"></span></label></div><p class="helper">Voice entry is also available from the large microphone shortcut on the home screen.</p></div>
+        <div class="settings-card"><div class="settings-title"><span class="settings-icon">₹</span><div><h3>Default prices</h3><p class="muted small">Change these whenever market prices change</p></div></div><div class="two-inputs"><label>Milk price / kg (Rs)<input id="settingMilkRate" type="number" min="0" step="1"></label><label>Petrol / litre (Rs)<input id="settingFuelRate" type="number" min="0" step="1"></label></div><p class="helper">New milk and petrol entries will use these rates automatically. You can still edit a rate on each entry.</p></div>
+        <div class="settings-card"><div class="settings-title"><span class="settings-icon">♙</span><div><h3>Family members</h3><p class="muted small">Secure accounts appear here after cloud connection</p></div><button class="small-outline" id="addMemberBtn">+ Add</button></div><div id="membersList" class="members-list"></div><p class="helper warning-text">For shared mode, invite each person with a one-time code. Every person uses their own login.</p></div>
+        <div class="settings-card"><div class="settings-title"><span class="settings-icon">ⓘ</span><div><h3>Offline and live sync</h3><p class="muted small">The app saves locally first, then synchronizes household changes when the internet is available.</p></div></div><p class="helper">Cloud connection is required for shared records. Offline changes are queued on this phone and sent after reconnecting. Export a JSON backup regularly too.</p></div>
+        <div class="settings-card"><div class="settings-title"><span class="settings-icon">⇧</span><div><h3>Export & backup</h3><p class="muted small">Keep a copy of your household records</p></div></div><div class="export-grid"><button class="export-button" data-export="csv"><b>CSV</b><span>Excel sheet</span></button><button class="export-button" data-export="json"><b>JSON</b><span>Full backup</span></button><button class="export-button" data-export="word"><b>WORD</b><span>Readable report</span></button><button class="export-button" data-export="pdf"><b>PDF</b><span>Print / save PDF</span></button></div></div>
+        <div class="settings-card danger-zone"><div class="settings-title"><span class="settings-icon">↻</span><div><h3>Clear all records</h3><p class="muted small">Permanently clear this phone’s ledger</p></div></div><button class="danger-button" id="resetDemoBtn">Clear all records on this phone</button></div>
+        <p class="version-note">Our Home • Android offline edition v0.2</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-page="home"><span>⌂</span><small>Home</small></button>
+      <button class="nav-item" data-page="reports"><span>▤</span><small>Reports</small></button>
+      <button class="nav-item plus-nav" id="mainAddBtn" aria-label="Add new record"><span>+</span></button>
+      <button class="nav-item" data-page="activity"><span>◷</span><small>Activity</small></button>
+      <button class="nav-item" data-page="settings"><span>⚙</span><small>Settings</small></button>
+    </nav>
+  </div>
+
+  <div class="overlay" id="overlay" hidden>
+    <div class="bottom-sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-handle"></div><div class="sheet-head"><div><p class="eyebrow" id="sheetEyebrow">ADD TO HOUSEHOLD</p><h2 id="sheetTitle">What would you like to add?</h2></div><button class="close-btn" id="closeSheet" aria-label="Close">×</button></div>
+      <div id="sheetBody"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+/* Our Home Android v0.2 - offline-first personal-device ledger.
+   This build stores records locally on this phone; it does not sync across devices. */
+const STORE_KEY = 'our-home-android-v03';
+const fmt = n => 'Rs ' + Math.round(Number(n || 0)).toLocaleString('en-PK');
+const money = n => Math.round(Number(n || 0)).toLocaleString('en-PK');
+const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+const isoMonth = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+const monthOffset = (key, offset) => { const [y,m] = key.split('-').map(Number); const d = new Date(y, m - 1 + offset, 1); return isoMonth(d); };
+const monthDate = key => { const [y,m] = key.split('-').map(Number); return new Date(y,m-1,1); };
+const monthName = key => monthDate(key).toLocaleDateString('en-PK',{month:'long',year:'numeric'});
+const shortDate = value => new Date(`${value}T12:00:00`).toLocaleDateString('en-PK',{day:'numeric',month:'short',year:'numeric'});
+const categoryInfo = {
+  grocery:{label:'Grocery',icon:'🛒'}, milk:{label:'Milk',icon:'🥛'}, fuel:{label:'Petrol',icon:'⛽'},
+  shopping:{label:'Shopping',icon:'🛍️'}, other:{label:'Other',icon:'🧾'}
+};
+const defaultState = () => ({
+  demo:false,
+  settings:{household:'Our Home',budget:0,milkRate:250,fuelRate:280,easyMode:true},
+  members:[],
+  currentMember:'Local user',
+  entries:[], audit:[]
+});
+function id(){ return (crypto.randomUUID ? crypto.randomUUID() : `id-${Date.now()}-${Math.random().toString(16).slice(2)}`); }
+function makeEntry(category,title,amount,items,date,member,meta={}){
+  const now = new Date().toISOString();
+  return {id:id(),category,title,amount:Number(amount||0),items:items||[],date:date||todayISO(),member:member||state.currentMember,createdAt:now,updatedAt:now,meta,createdBy:cloudUser?.id||null};
+}
+function seedState(){
+  const s=defaultState();
+  const add=(cat,title,amt,items,date,member,meta)=>s.entries.push(makeEntry.call(null,cat,title,amt,items,date,member,meta));
+  add('grocery','Monthly grocery',5000,[
+    {name:'Rice',qty:10,unit:'kg',rate:150,amount:1500},
+    {name:'Cooking oil',qty:5,unit:'litre',rate:560,amount:2800},
+    {name:'Sugar',qty:5,unit:'kg',rate:140,amount:700}
+  ],'2026-11-05','Abu',{shop:'Main bazaar'});
+  add('grocery','Grocery refill',5500,[
+    {name:'Rice',qty:10,unit:'kg',rate:165,amount:1650},
+    {name:'Cooking oil',qty:5,unit:'litre',rate:610,amount:3050},
+    {name:'Chicken',qty:2,unit:'kg',rate:400,amount:800}
+  ],'2026-12-05','Faseeh',{shop:'Main bazaar'});
+  add('milk','Daily milk',500,[{name:'Milk',qty:2,unit:'kg',rate:250,amount:500}],'2026-12-01','Ammi',{});
+  add('milk','Daily milk',500,[{name:'Milk',qty:2,unit:'kg',rate:250,amount:500}],'2026-12-02','Ammi',{});
+  add('milk','Daily milk',750,[{name:'Milk',qty:3,unit:'kg',rate:250,amount:750}],'2026-12-03','Ammi',{});
+  add('fuel','Bike petrol',1400,[{name:'Petrol',qty:5,unit:'litre',rate:280,amount:1400}],'2026-12-03','Faseeh',{vehicle:'Bike',odometer:'48210'});
+  add('shopping','Household items',2200,[{name:'Cleaning supplies',qty:1,unit:'set',rate:1200,amount:1200},{name:'Light bulbs',qty:4,unit:'pcs',rate:250,amount:1000}],'2026-12-04','Abu',{shop:'Utility store'});
+  s.audit=[
+    {id:id(),action:'added',entryTitle:'Household items',category:'shopping',by:'Abu',at:'2026-12-04T15:00:00.000Z'},
+    {id:id(),action:'added',entryTitle:'Bike petrol',category:'fuel',by:'Faseeh',at:'2026-12-03T14:00:00.000Z'},
+    {id:id(),action:'added',entryTitle:'Daily milk',category:'milk',by:'Ammi',at:'2026-12-03T09:00:00.000Z'}
+  ];
+  return s;
+}
+let state;
+try { const saved=localStorage.getItem(STORE_KEY); state=saved?JSON.parse(saved):defaultState(); } catch(e){ state=defaultState(); }
+function save(){ localStorage.setItem(STORE_KEY,JSON.stringify(state)); }
+function toast(message){const el=document.getElementById('toast');el.textContent=message;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2600);}
+function audit(action,entry){state.audit.unshift({id:id(),action,entryTitle:entry.title,category:entry.category,by:state.currentMember,at:new Date().toISOString()});state.audit=state.audit.slice(0,100);}
+function sortedEntries(entries=state.entries){return [...entries].sort((a,b)=>b.date.localeCompare(a.date)||b.createdAt.localeCompare(a.createdAt));}
+function totalFor(entries){return entries.reduce((sum,e)=>sum+Number(e.amount||0),0);}
+function getByMonth(key,category='all'){return state.entries.filter(e=>e.date.slice(0,7)===key&&(category==='all'||e.category===category));}
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderHome(){
+  const now=todayISO(), key=now.slice(0,7), prev=monthOffset(key,-1);
+  const monthEntries=getByMonth(key), prevEntries=getByMonth(prev);
+  const currentTotal=totalFor(monthEntries), previousTotal=totalFor(prevEntries), budget=Number(state.settings.budget||0);
+  document.getElementById('todayLabel').textContent=new Date().toLocaleDateString('en-PK',{weekday:'long',day:'numeric',month:'long'}).toUpperCase();
+  document.getElementById('householdLabel').textContent=state.settings.household||'Our Home ledger';
+  document.getElementById('monthTotal').textContent=fmt(currentTotal);
+  const diff=currentTotal-previousTotal;
+  document.getElementById('monthChange').textContent=prevEntries.length?`${diff>=0?'↑':'↓'} ${fmt(Math.abs(diff))} ${diff>=0?'more':'less'} than ${monthName(prev)}`:'Your household spending at a glance';
+  document.getElementById('budgetMeta').textContent=fmt(budget);
+  const pct=budget?Math.min(100,Math.round(currentTotal/budget*100)):0;
+  document.getElementById('budgetProgress').style.width=pct+'%';
+  document.getElementById('budgetUsed').textContent=`${pct}% used`;
+  document.getElementById('budgetRemaining').textContent=fmt(Math.max(0,budget-currentTotal))+' left';
+  const categories=['grocery','milk','fuel','shopping'];
+  const max=Math.max(1,...categories.map(c=>totalFor(monthEntries.filter(e=>e.category===c))));
+  document.getElementById('categorySummary').innerHTML=categories.map(c=>{
+    const sum=totalFor(monthEntries.filter(e=>e.category===c));const pct=Math.round(sum/max*100);
+    return `<div class="category-tile"><div class="category-tile-top"><span class="category-symbol">${categoryInfo[c].icon}</span><span class="pct">${sum?Math.round(sum/(currentTotal||1)*100):0}%</span></div><strong>${fmt(sum)}</strong><small>${categoryInfo[c].label}</small><div class="mini-track"><span style="width:${pct}%"></span></div></div>`;
+  }).join('');
+  document.getElementById('recentActivity').innerHTML=renderEntryRows(sortedEntries().slice(0,4),false);
+  document.getElementById('demoNote').style.display=state.demo?'flex':'none';
+  document.getElementById('profileName').textContent=state.currentMember;
+  document.getElementById('profileAvatar').textContent=(state.currentMember||'F').slice(0,1).toUpperCase();
+  document.getElementById('connectionBadge').innerHTML=`<span class="status-dot"></span>${cloudReady?(navigator.onLine?'Shared live · connected':'Offline · changes queued'):(navigator.onLine?'Local only · cloud not connected':'Offline · saved on this phone')}`;
+}
+function renderEntryRows(entries,interactive=true){
+  if(!entries.length)return `<div class="empty-card"><strong>No records yet</strong>Tap the green + button to add the first household expense.</div>`;
+  return entries.map(e=>{
+    const info=categoryInfo[e.category]||categoryInfo.other;
+    const details=e.items?.length?e.items.map(i=>`${i.name} · ${i.qty} ${i.unit}`).join(', '):e.title;
+    return `<div class="activity-row" ${interactive?`data-entry="${e.id}"`:''}><div class="entry-symbol">${info.icon}</div><div class="entry-main"><strong>${escapeHTML(e.title)}</strong><small>${escapeHTML(details)} · ${escapeHTML(e.member)} · ${shortDate(e.date)}</small></div><div class="entry-amount"><strong>${fmt(e.amount)}</strong><small>${info.label}</small></div></div>`;
+  }).join('');
+}
+function buildMonthOptions(){
+  const select=document.getElementById('reportMonth');const existing=select.value;
+  const keys=new Set(state.entries.map(e=>e.date.slice(0,7)));keys.add(isoMonth(new Date()));
+  const ordered=[...keys].sort().reverse();
+  select.innerHTML=ordered.map(k=>`<option value="${k}">${monthName(k)}</option>`).join('');
+  select.value=ordered.includes(existing)?existing:isoMonth(new Date());
+}
+function aggregateItems(entries){
+  const map=new Map();
+  entries.forEach(e=>(e.items||[]).forEach(item=>{
+    const name=(item.name||e.title||'Item').trim();const key=name.toLowerCase().replace(/\s+/g,' ');
+    const cur=map.get(key)||{key,name,qty:0,amount:0,units:new Set(),count:0};
+    cur.qty+=Number(item.qty||0);cur.amount+=Number(item.amount??(Number(item.qty||0)*Number(item.rate||0)));cur.units.add(item.unit||'unit');cur.count++;
+    map.set(key,cur);
+  }));
+  return map;
+}
+let activeCompare='common';
+function renderComparisonItems(){
+  const month=document.getElementById('reportMonth').value||isoMonth(new Date());
+  const cat=document.getElementById('reportCategory').value;
+  const current=aggregateItems(getByMonth(month,cat));const previous=aggregateItems(getByMonth(monthOffset(month,-1),cat));
+  let rows=[];
+  if(activeCompare==='common'){
+    rows=[...current.values()].filter(x=>previous.has(x.key)).map(x=>({now:x,old:previous.get(x.key)}));
+    document.getElementById('itemComparison').innerHTML=rows.length?rows.map(({now,old})=>{
+      const rateNow=now.amount/Math.max(now.qty,.0001),rateOld=old.amount/Math.max(old.qty,.0001),diff=rateNow-rateOld;
+      return `<div class="comparison-row"><div><strong>${escapeHTML(now.name)}</strong><small>${now.qty.toFixed(2).replace(/\.00$/,'')} ${[...now.units].join('/')} now · ${old.qty.toFixed(2).replace(/\.00$/,'')} before</small></div><div class="comparison-right"><strong>${fmt(now.amount)}</strong><small class="delta ${diff<=0?'good':''}">${diff>0?'↑':'↓'} ${fmt(Math.abs(diff))}/unit vs ${fmt(rateOld)}</small></div></div>`;
+    }).join(''):`<div class="empty-state">No common items found for these two months.</div>`;
+  }else if(activeCompare==='new'){
+    rows=[...current.values()].filter(x=>!previous.has(x.key));
+    document.getElementById('itemComparison').innerHTML=rows.length?rows.map(x=>`<div class="comparison-row"><div><strong>${escapeHTML(x.name)}</strong><small>${x.qty.toFixed(2).replace(/\.00$/,'')} ${[...x.units].join('/')} · new this month</small></div><div class="comparison-right"><strong>${fmt(x.amount)}</strong><small class="delta">Added this month</small></div></div>`).join(''):`<div class="empty-state">No new items this month.</div>`;
+  }else{
+    rows=[...previous.values()].filter(x=>!current.has(x.key));
+    document.getElementById('itemComparison').innerHTML=rows.length?rows.map(x=>`<div class="comparison-row"><div><strong>${escapeHTML(x.name)}</strong><small>${x.qty.toFixed(2).replace(/\.00$/,'')} ${[...x.units].join('/')} last month</small></div><div class="comparison-right"><strong>${fmt(x.amount)}</strong><small class="delta">Not bought this month</small></div></div>`).join(''):`<div class="empty-state">Nothing from last month is missing. Nice and consistent.</div>`;
+  }
+}
+function renderReports(){
+  buildMonthOptions();const month=document.getElementById('reportMonth').value||isoMonth(new Date());const cat=document.getElementById('reportCategory').value;
+  const current=getByMonth(month,cat),previous=getByMonth(monthOffset(month,-1),cat);const a=totalFor(current),b=totalFor(previous),diff=a-b,pct=b?Math.round(diff/b*100):0;
+  document.getElementById('compareCaption').textContent=`${monthName(month)} vs ${monthName(monthOffset(month,-1))}`;
+  document.getElementById('compareCards').innerHTML=`<div class="stat-card"><span>${monthName(month)}</span><strong>${fmt(a)}</strong><small>${current.length} records</small></div><div class="stat-card"><span>${monthName(monthOffset(month,-1))}</span><strong>${fmt(b)}</strong><small>${previous.length} records</small></div><div class="stat-card ${diff>0?'up':'down'}"><span>Change</span><strong>${diff>0?'+':''}${fmt(diff)}</strong><small>${b?`${Math.abs(pct)}% ${diff>0?'higher':'lower'}`:'No previous data'}</small></div>`;
+  const max=Math.max(a,b,1);
+  document.getElementById('monthBars').innerHTML=`<div class="month-bar"><div class="month-bar-label"><span>${monthName(monthOffset(month,-1))}</span><b>${fmt(b)}</b></div><div class="bar-track"><span style="width:${b/max*100}%"></span></div></div><div class="month-bar current"><div class="month-bar-label"><span>${monthName(month)}</span><b>${fmt(a)}</b></div><div class="bar-track"><span style="width:${a/max*100}%"></span></div></div>`;
+  const cats=['grocery','milk','fuel','shopping','other'];const catTotals=cats.map(c=>({c,v:totalFor(current.filter(e=>e.category===c))}));const catMax=Math.max(1,...catTotals.map(x=>x.v));
+  document.getElementById('categoryBreakdown').innerHTML=catTotals.filter(x=>x.v>0).length?catTotals.filter(x=>x.v>0).map(x=>`<div class="breakdown-row"><span class="cat-name">${categoryInfo[x.c].label}</span><div class="break-track"><span style="width:${x.v/catMax*100}%"></span></div><strong>${fmt(x.v)}</strong></div>`).join(''):`<div class="empty-state">No category spending for this month.</div>`;
+  renderComparisonItems();
+}
+function renderActivity(){
+  const term=(document.getElementById('activitySearch').value||'').toLowerCase();const cat=document.getElementById('activityFilter').value;
+  const list=sortedEntries().filter(e=>(cat==='all'||e.category===cat)&&(!term||`${e.title} ${e.member} ${(e.items||[]).map(i=>i.name).join(' ')}`.toLowerCase().includes(term)));
+  document.getElementById('activityList').innerHTML=renderEntryRows(list,true);
+  document.getElementById('auditList').innerHTML=state.audit.length?state.audit.slice(0,12).map(a=>`<div class="audit-row"><span class="audit-mark">${a.action==='added'?'＋':a.action==='edited'?'✎':'−'}</span><div class="audit-text"><strong>${escapeHTML(a.by)}</strong> ${a.action} <b>${escapeHTML(a.entryTitle)}</b><small>${shortDate(a.at.slice(0,10))} · ${new Date(a.at).toLocaleTimeString('en-PK',{hour:'numeric',minute:'2-digit'})}</small></div></div>`).join(''):`<div class="empty-card">Changes will appear here.</div>`;
+}
+function renderMembers(){
+  document.getElementById('membersList').innerHTML=state.members.map(m=>`<div class="member-row"><span class="avatar">${escapeHTML(m.name.slice(0,1).toUpperCase())}</span><div><strong>${escapeHTML(m.name)}</strong><small>${m.name===state.currentMember?'Currently recording':'Family profile'}</small></div><span class="member-role">${escapeHTML(m.role)}</span></div>`).join('');
+}
+function renderSettings(){
+  document.getElementById('settingHouse').value=state.settings.household||'';
+  document.getElementById('settingBudget').value=state.settings.budget||0;
+  document.getElementById('settingMilkRate').value=state.settings.milkRate||0;
+  document.getElementById('settingFuelRate').value=state.settings.fuelRate||0;
+  document.getElementById('settingEasyMode').checked=!!state.settings.easyMode;
+  document.body.classList.toggle('easy-mode',!!state.settings.easyMode);
+  renderMembers();
+}
+function renderAll(){renderHome();renderReports();renderActivity();renderSettings();}
+function showPage(page){document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id===`page-${page}`));document.querySelectorAll('.nav-item[data-page]').forEach(el=>el.classList.toggle('active',el.dataset.page===page));window.scrollTo({top:0,behavior:'smooth'});if(page==='reports')renderReports();if(page==='activity')renderActivity();if(page==='settings')renderSettings();}
+const overlay=document.getElementById('overlay');
+function showSheet(title,body,eyebrow='ADD TO HOUSEHOLD'){document.getElementById('sheetTitle').textContent=title;document.getElementById('sheetEyebrow').textContent=eyebrow;document.getElementById('sheetBody').innerHTML=body;overlay.hidden=false;document.body.style.overflow='hidden';}
+function closeSheet(){overlay.hidden=true;document.body.style.overflow='';}
+function addMenu(){
+  if(cloudReady && cloudMember?.role==='viewer'){toast('This account has view-only access.');return;}
+  showSheet('What would you like to add?',`
+    <div class="add-options">
+      <button class="add-option" data-add="grocery"><span class="quick-icon" style="background:#eff2e6">🛒</span><span><strong>Grocery</strong><small>Bill, items and quantity</small></span></button>
+      <button class="add-option" data-action="scan-receipt"><span class="quick-icon" style="background:#f5eee3">📷</span><span><strong>Scan grocery slip</strong><small>Read printed bill items and prices from a photo</small></span></button>
+      <button class="add-option" data-add="milk"><span class="quick-icon" style="background:#e9f0f8">🥛</span><span><strong>Milk</strong><small>Daily kg / litre tracking</small></span></button>
+      <button class="add-option" data-add="fuel"><span class="quick-icon" style="background:#f5eee3">⛽</span><span><strong>Petrol</strong><small>Bike or car fuel</small></span></button>
+      <button class="add-option" data-add="shopping"><span class="quick-icon" style="background:#f4eaf0">🛍️</span><span><strong>Shopping</strong><small>Clothes and home items</small></span></button>
+      <button class="add-option" data-add="other"><span class="quick-icon" style="background:#f1eee8">🧾</span><span><strong>Other expense</strong><small>Bills, repair and more</small></span></button>
+      <button class="add-option" data-action="voice"><span class="quick-icon" style="background:#e9f1eb">🎙️</span><span><strong>Say it</strong><small>Speak in Urdu / Roman Urdu</small></span></button>
+    </div>
+  `);
+}
+function field(label,name,value='',type='text',full=false,placeholder=''){
+  return `<label class="field-label ${full?'full':''}">${label}<input class="field-input" name="${name}" type="${type}" value="${escapeHTML(value)}" placeholder="${escapeHTML(placeholder)}" ${type==='number'?'min="0" step="any"':''}></label>`;
+}
+function selectField(label,name,opts,value,full=false){return `<label class="field-label ${full?'full':''}">${label}<select class="field-select" name="${name}">${opts.map(o=>`<option value="${o.value}" ${o.value===value?'selected':''}>${o.label}</option>`).join('')}</select></label>`;}
+function itemRow(item={name:'',qty:1,unit:'kg',rate:0,amount:0}){
+ return `<div class="item-row"><input aria-label="Item name" data-item-field="name" value="${escapeHTML(item.name)}" placeholder="Item name"><input aria-label="Quantity" data-item-field="qty" type="number" min="0" step="any" value="${item.qty??1}"><select aria-label="Unit" data-item-field="unit">${['kg','g','litre','ml','pcs','pack','dozen','set'].map(u=>`<option ${u===item.unit?'selected':''}>${u}</option>`).join('')}</select><div style="display:flex;align-items:center;gap:3px"><input aria-label="Rate" data-item-field="rate" type="number" min="0" step="any" value="${item.rate??0}" placeholder="Rate"><button class="remove-row" type="button" data-action="remove-item">×</button></div></div>`;
+}
+function formTemplate(category,existing=null,preset=null){
+  const cat=existing?.category||category;const isEdit=!!existing;const date=existing?.date||todayISO();let items=existing?.items?.length?existing.items.map(itemRow).join(''):preset?.items?.length?preset.items.map(itemRow).join(''):itemRow(preset?{name:preset.item,qty:preset.qty||1,unit:preset.unit||'kg',rate:preset.rate||preset.amount||0,amount:preset.amount||0}:({grocery:{name:'',qty:1,unit:'kg',rate:0},shopping:{name:'',qty:1,unit:'pcs',rate:0},milk:{name:'Milk',qty:1,unit:'kg',rate:state.settings.milkRate},fuel:{name:'Petrol',qty:1,unit:'litre',rate:state.settings.fuelRate},other:{name:'',qty:1,unit:'pcs',rate:0}}[cat]));
+  const receiptReview=preset?.source==='receipt'?`<div class="demo-note"><span>ⓘ</span><span>Text read from your receipt. Please check every item, quantity and price before saving. OCR can make mistakes.</span></div><details style="margin:10px 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--card)"><summary style="font-size:11px;font-weight:700;cursor:pointer">View text found in photo</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;line-height:1.5;color:var(--muted);margin:10px 0 0">${escapeHTML(preset.rawText||'')}</pre></details>`:'';
+  let extras='';
+  if(cat==='milk') extras=`<div class="form-grid">${field('Quantity (kg / litre)','qty',existing?.items?.[0]?.qty??preset?.qty??1,'number')}${field('Price per kg (Rs)','rate',existing?.items?.[0]?.rate??preset?.rate??state.settings.milkRate,'number')}${field('Date','date',date,'date',true)}</div><p class="field-help">Total is calculated automatically from quantity × price.</p>`;
+  else if(cat==='fuel') extras=`<div class="form-grid">${selectField('Vehicle','vehicle',[{value:'Bike',label:'Bike'},{value:'Car',label:'Car'},{value:'Other',label:'Other'}],existing?.meta?.vehicle||'Bike')}${field('Quantity (litres)','qty',existing?.items?.[0]?.qty??preset?.qty??1,'number')}${field('Price per litre (Rs)','rate',existing?.items?.[0]?.rate??preset?.rate??state.settings.fuelRate,'number')}${field('Odometer reading (optional)','odometer',existing?.meta?.odometer||'','text')}${field('Date','date',date,'date',true)}</div><p class="field-help">Fuel total is calculated from litres × rate. Odometer helps compare mileage.</p>`;
+  else if(cat==='other') extras=`<div class="form-grid">${field('What was the expense?','title',existing?.title||preset?.item||'','text',true,'e.g. electricity bill')}${field('Total amount (Rs)','amount',existing?.amount??preset?.amount??'','number')}${field('Date','date',date,'date',true)}</div>`;
+  else extras=`${receiptReview}<div class="form-grid">${field('Shop / place (optional)','shop',existing?.meta?.shop||'','text',true,'e.g. Main bazaar')}${field('Date','date',date,'date',true)}</div><div class="item-table"><div class="item-table-head"><span>Item</span><span>Qty</span><span>Unit / rate</span><span></span></div><div id="itemsRows">${items}</div></div><button type="button" class="add-row-btn" data-action="add-item">＋ Add another item</button>`;
+  const title=existing?.title||({grocery:'Grocery purchase',shopping:'Shopping',milk:'Daily milk',fuel:'Petrol fill',other:'Other expense'}[cat]);
+  const amountPreview=existing?.amount??preset?.amount??0;
+  return `<form id="entryForm" data-category="${cat}" data-edit="${existing?.id||''}"><div class="form-grid">${cat!=='milk'&&cat!=='fuel'&&cat!=='other'?field('Entry title','title',title,'text',true):''}</div>${extras}${cat==='other'?'':`<div class="form-total"><span>Calculated total</span><strong id="calculatedTotal">${fmt(amountPreview)}</strong></div>`}${cat==='other'?'':`<label class="field-label" style="display:block;margin-top:12px">Note (optional)<input class="field-input" name="note" value="${escapeHTML(existing?.meta?.note||preset?.note||'')}" placeholder="Any useful detail"></label>`}<div class="form-actions"><button type="button" class="secondary-btn" id="cancelForm">Cancel</button><button type="submit" class="primary-btn">${isEdit?'Save changes':'Save expense'}</button></div></form>`;
+}
+function openEntryForm(category,existing=null,preset=null){
+  const cat=existing?.category||category;
+  const labels={grocery:'Add grocery',milk:'Add milk record',fuel:'Add petrol record',shopping:'Add shopping',other:'Add other expense'};
+  showSheet(existing?'Edit record':labels[cat],formTemplate(cat,existing,preset),existing?'EDIT RECORD':'NEW RECORD');
+  const form=document.getElementById('entryForm');
+  if(cat==='grocery'||cat==='shopping')updateItemTotal();
+  form.addEventListener('submit',saveEntryForm);
+  document.getElementById('cancelForm').addEventListener('click',closeSheet);
+}
+function getFormItems(){return [...document.querySelectorAll('#itemsRows .item-row')].map(row=>{
+ const get=name=>row.querySelector(`[data-item-field="${name}"]`).value;
+ const qty=Number(get('qty')||0),rate=Number(get('rate')||0);return {name:get('name').trim(),qty,unit:get('unit'),rate,amount:qty*rate};
+}).filter(x=>x.name);}
+function updateItemTotal(){
+ const form=document.getElementById('entryForm');if(!form)return;const cat=form.dataset.category;
+ let amount=0;
+ if(cat==='milk'||cat==='fuel'){const qty=Number(form.elements.qty?.value||0),rate=Number(form.elements.rate?.value||0);amount=qty*rate;}
+ else if(cat==='grocery'||cat==='shopping')amount=getFormItems().reduce((s,x)=>s+x.amount,0);
+ const total=document.getElementById('calculatedTotal');if(total)total.textContent=fmt(amount);
+}
+function saveEntryForm(ev){
+ ev.preventDefault();if(cloudReady&&cloudMember?.role==='viewer'){toast('This account has view-only access.');return;}
+const form=ev.currentTarget,cat=form.dataset.category,editId=form.dataset.edit;const fd=new FormData(form);let title='',amount=0,items=[],meta={};
+ if(cat==='other'){title=String(fd.get('title')||'Other expense').trim()||'Other expense';amount=Number(fd.get('amount')||0);}
+ else if(cat==='milk'||cat==='fuel'){
+  const qty=Number(fd.get('qty')||0),rate=Number(fd.get('rate')||0);const unit=cat==='milk'?'kg':'litre';const itemName=cat==='milk'?'Milk':'Petrol';amount=qty*rate;items=[{name:itemName,qty,unit,rate,amount}];title=cat==='milk'?'Milk purchase':`${fd.get('vehicle')||'Bike'} petrol`;if(cat==='fuel'){meta.vehicle=fd.get('vehicle');meta.odometer=fd.get('odometer')||'';}
+ }else{
+  items=getFormItems();amount=items.reduce((s,x)=>s+x.amount,0);title=String(fd.get('title')||categoryInfo[cat].label).trim()||categoryInfo[cat].label;meta.shop=fd.get('shop')||'';
+ }
+ const date=fd.get('date')||todayISO();meta.note=fd.get('note')||'';
+ if(amount<=0){toast('Please enter a valid amount first.');return;}
+ if((cat==='grocery'||cat==='shopping')&&!items.length){toast('Add at least one item.');return;}
+ let entry;
+ if(editId){entry=state.entries.find(x=>x.id===editId);if(!entry)return;Object.assign(entry,{category:cat,title,amount,items,date,meta,updatedAt:new Date().toISOString()});audit('edited',entry);toast('Record updated.');}
+ else{entry=makeEntry(cat,title,amount,items,date,state.currentMember,meta);state.entries.push(entry);audit('added',entry);toast('Saved to household ledger.');}
+ state.demo=false;save();closeSheet();renderAll();
+}
+function openEntryDetails(entryId){
+ const e=state.entries.find(x=>x.id===entryId);if(!e)return;const info=categoryInfo[e.category]||categoryInfo.other;
+ const itemHtml=(e.items||[]).map(i=>`<div class="comparison-row"><div><strong>${escapeHTML(i.name)}</strong><small>${i.qty} ${escapeHTML(i.unit)} × ${fmt(i.rate)}</small></div><div class="comparison-right"><strong>${fmt(i.amount)}</strong></div></div>`).join('');
+ const allowed=!cloudReady||cloudMember?.role==='owner'||cloudMember?.role==='admin'||(cloudMember?.role==='member'&&e.createdBy===cloudUser?.id);
+ const actions=allowed?`<div class="form-actions"><button class="secondary-btn" data-action="delete-entry" data-id="${e.id}">Delete</button><button class="primary-btn" data-action="edit-entry" data-id="${e.id}">Edit record</button></div>`:'';
+ showSheet(e.title,`<div class="report-panel" style="margin:0 0 12px"><div class="panel-heading"><span class="tag">${info.label}</span><strong style="font-size:18px;color:var(--green)">${fmt(e.amount)}</strong></div><p class="muted small">${shortDate(e.date)} · Added by ${escapeHTML(e.member)}</p>${e.meta?.shop?`<p class="muted small" style="margin-top:7px">Shop: ${escapeHTML(e.meta.shop)}</p>`:''}${e.meta?.vehicle?`<p class="muted small" style="margin-top:7px">Vehicle: ${escapeHTML(e.meta.vehicle)} ${e.meta.odometer?`· Odometer: ${escapeHTML(e.meta.odometer)}`:''}</p>`:''}${e.meta?.note?`<p class="muted small" style="margin-top:7px">Note: ${escapeHTML(e.meta.note)}</p>`:''}${itemHtml}</div>${actions}`,'ENTRY DETAILS');
+}
+function switchMember(){
+ if(cloudReady){toast('This phone is signed in as '+(cloudMember?.display_name||'its family account')+'. Sign out to switch accounts.');return;}
+ showSheet('Who is using the app?',`<div class="members-list">${state.members.map(m=>`<button class="add-option" data-member="${escapeHTML(m.name)}"><span class="avatar">${escapeHTML(m.name.slice(0,1).toUpperCase())}</span><span><strong>${escapeHTML(m.name)}</strong><small>${escapeHTML(m.role)}${m.name===state.currentMember?' · current user':''}</small></span></button>`).join('')}</div>`,'FAMILY PROFILE');
+}
+function addMember(){
+ if(cloudReady){toast('Use the one-time invite code in Shared family cloud to add a real account.');return;}
+ showSheet('Add family member',`<form id="memberForm"><label class="field-label">Member name<input class="field-input" name="name" placeholder="e.g. Grandma" required></label><label class="field-label" style="margin-top:12px">Access level<select class="field-select" name="role"><option>Member</option><option>Admin</option><option>Viewer</option></select></label><div class="form-actions"><button type="button" class="secondary-btn" id="cancelMember">Cancel</button><button class="primary-btn">Add member</button></div></form>`,'FAMILY PROFILES');
+ document.getElementById('cancelMember').onclick=closeSheet;
+ document.getElementById('memberForm').onsubmit=e=>{e.preventDefault();const fd=new FormData(e.currentTarget),name=String(fd.get('name')||'').trim();if(!name)return;if(state.members.some(m=>m.name.toLowerCase()===name.toLowerCase())){toast('That member already exists.');return;}state.members.push({name,role:fd.get('role')});state.currentMember=name;save();closeSheet();renderAll();toast('Member added on this device.');};
+}
+function openExportMenu(){showSheet('Export household records',`<div class="add-options"><button class="add-option" data-export="csv"><span class="quick-icon">📊</span><span><strong>Excel / CSV</strong><small>Every item in spreadsheet format</small></span></button><button class="add-option" data-export="json"><span class="quick-icon">🗂️</span><span><strong>Full backup</strong><small>All records and settings</small></span></button><button class="add-option" data-export="word"><span class="quick-icon">📝</span><span><strong>Word report</strong><small>Readable household statement</small></span></button><button class="add-option" data-export="pdf"><span class="quick-icon">📄</span><span><strong>Save as PDF</strong><small>Open print dialog</small></span></button></div>`,'EXPORT / BACKUP');}
+function downloadBlob(name,content,type){const blob=new Blob([content],{type});if(window.OurHomeBridge&&window.OurHomeBridge.saveFile){const reader=new FileReader();reader.onload=()=>{const data=String(reader.result).split(',')[1]||'';window.OurHomeBridge.saveFile(name,type,data);};reader.readAsDataURL(blob);return;}const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200);}
+function exportCSV(){
+ const rows=[['Date','Category','Entry','Item','Quantity','Unit','Unit price','Item total','Entry total','Added by','Shop / Vehicle','Note']];
+ sortedEntries().forEach(e=>{if(e.items?.length)e.items.forEach(i=>rows.push([e.date,e.category,e.title,i.name,i.qty,i.unit,i.rate,i.amount,e.amount,e.member,e.meta?.shop||e.meta?.vehicle||'',e.meta?.note||'']));else rows.push([e.date,e.category,e.title,'','','','', '',e.amount,e.member,'',e.meta?.note||'']);});
+ const csv=rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\r\n');downloadBlob('our-home-records.csv','\uFEFF'+csv,'text/csv;charset=utf-8');toast('CSV export ready.');closeSheet();
+}
+function reportHTML(){
+ const month=isoMonth(new Date());const entries=sortedEntries();const totals=['grocery','milk','fuel','shopping','other'].map(c=>`<tr><td>${categoryInfo[c].label}</td><td>${fmt(totalFor(getByMonth(month,c)))}</td></tr>`).join('');
+ const rows=entries.map(e=>`<tr><td>${shortDate(e.date)}</td><td>${categoryInfo[e.category].label}</td><td>${escapeHTML(e.title)}</td><td>${(e.items||[]).map(i=>`${escapeHTML(i.name)} (${i.qty} ${escapeHTML(i.unit)})`).join('<br>')}</td><td>${fmt(e.amount)}</td><td>${escapeHTML(e.member)}</td></tr>`).join('');
+ return `<!doctype html><html><head><meta charset="utf-8"><title>Our Home Report</title><style>body{font-family:Arial,sans-serif;color:#26352d;padding:30px}h1{color:#143b32}p{color:#66746a;font-size:12px}table{border-collapse:collapse;width:100%;font-size:11px;margin:16px 0}th,td{border:1px solid #dfe5dd;padding:8px;text-align:left}th{background:#eaf0ea;color:#244b3a}</style></head><body><h1>Our Home</h1><p>${escapeHTML(state.settings.household)} · Report generated ${new Date().toLocaleDateString('en-PK')}</p><h2>${monthName(month)} category totals</h2><table><tr><th>Category</th><th>Total</th></tr>${totals}</table><h2>All records</h2><table><tr><th>Date</th><th>Category</th><th>Entry</th><th>Items</th><th>Total</th><th>Added by</th></tr>${rows}</table><p>Our Home local prototype. Verify entries before using this statement as a formal record.</p></body></html>`;
+}
+function exportWord(){downloadBlob('our-home-report.doc',reportHTML(),'application/msword');toast('Word report exported.');closeSheet();}
+function exportPDF(){if(window.OurHomeBridge&&window.OurHomeBridge.printHtml){window.OurHomeBridge.printHtml(reportHTML());closeSheet();return;}const w=window.open('','_blank');if(!w){toast('Allow pop-ups to print the report.');return;}w.document.write(reportHTML());w.document.close();w.focus();setTimeout(()=>w.print(),400);closeSheet();}
+function exportJSON(){downloadBlob('our-home-backup.json',JSON.stringify(state,null,2),'application/json');toast('Backup exported.');closeSheet();}
+function handleExport(type){if(type==='csv')exportCSV();if(type==='json')exportJSON();if(type==='word')exportWord();if(type==='pdf')exportPDF();}
+function resetDemo(){if(cloudReady||localStorage.getItem('our-home-cloud-household-v1')){toast('This phone is linked to the shared household. This reset is disabled to protect family records.');return;}if(!confirm('This will permanently clear every Our Home record stored on this phone. Export a JSON backup first. Continue?'))return;state=defaultState();save();renderAll();toast('Local records cleared. Ready for your family.');}
+function digitize(s){return String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));}
+function parseVoiceText(raw){
+ let text=digitize(String(raw||'').toLowerCase()).replace(/[،,.!?]/g,' ').replace(/\s+/g,' ').trim();
+ const qtyMatch=text.match(/(\d+(?:\.\d+)?)\s*(kg|kilo|kilogram|litre|liter|liters|litres|l|gram|g|pcs|piece|pieces|dozen|کلو|لیٹر|گرام)/);
+ const moneyMatch=text.match(/(?:rs\.?\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*(?:rupees?|rs|rupay|rupee|pkr))/);
+ const numberTokens=[...text.matchAll(/\d+(?:\.\d+)?/g)];
+ const remainingNumbers=numberTokens.filter(m=>!qtyMatch||m.index!==qtyMatch.index).map(m=>Number(m[0])).filter(n=>Number.isFinite(n)&&n>0);
+ let category='grocery',item='';
+ const rules=[
+  ['milk',/(doodh|dudh|milk|دودھ)/,'Milk'],['fuel',/(petrol|patrol|fuel|پٹرول|پیٹرول)/,'Petrol'],
+  ['grocery',/(chicken|chikan|murghi|چکن|مرغی)/,'Chicken'],['grocery',/(atta|flour|آٹا)/,'Atta'],
+  ['grocery',/(rice|chawal|چاول)/,'Rice'],['grocery',/(sugar|cheeni|چینی)/,'Sugar'],
+  ['grocery',/(oil|cooking oil|tail|تیل)/,'Cooking oil'],['grocery',/(vegetable|sabzi|سبزی)/,'Vegetables'],
+  ['shopping',/(shirt|kapray|clothes|کپڑے)/,'Clothes'],['other',/(electricity|bijli|bill|بجلی)/,'Electricity bill']
+ ];
+ for(const [cat,re,name] of rules){if(re.test(text)){category=cat;item=name;break;}}
+ if(!item){const cleaned=text.replace(/\d+(?:\.\d+)?/g,'').replace(/\b(mene|main|ne|ka|ki|ke|lia|liya|hai|ha|add|kar|kr|do|de|kharida|buy|bought|rupees?|rs|rupay|pkr)\b/g,'').trim();item=cleaned||'Household item';item=item.slice(0,1).toUpperCase()+item.slice(1);}
+ let qty=qtyMatch?Number(qtyMatch[1]):1;
+ let unit=qtyMatch?(qtyMatch[2].startsWith('k')||qtyMatch[2]==='کلو'?'kg':(qtyMatch[2].startsWith('l')||qtyMatch[2]==='لیٹر'?'litre':qtyMatch[2])):(category==='fuel'?'litre':category==='milk'?'kg':'pcs');
+ let amount=moneyMatch?Number(moneyMatch[1]||moneyMatch[2]):(remainingNumbers.length?remainingNumbers[remainingNumbers.length-1]:0);
+ if(category==='milk'&&!qtyMatch)qty=1;
+ let rate=amount/Math.max(qty,1);
+ if(category==='milk'&&rate===0)rate=state.settings.milkRate;
+ if(category==='fuel'&&rate===0)rate=state.settings.fuelRate;
+ return {category,item,amount,qty,unit,rate,raw};
+}
+let recognition=null;
+window.setNativeVoiceResult=function(text){const input=document.getElementById('voiceInput');if(!input)return;input.value=text;updateVoicePreview();const b=document.getElementById('startVoice');if(b){b.textContent='🎙️ Start speaking';b.disabled=false;}};
+window.setNativeVoiceError=function(message){const b=document.getElementById('startVoice');if(b){b.textContent='🎙️ Start speaking';b.disabled=false;}toast(message||'Speech recognition is unavailable. Type the sentence instead.');};
+function openVoice(){
+ showSheet('Say what you bought',`<div class="voice-panel"><p>Try: “Mene 500 ka chicken lia hai” or “2 kilo doodh 500 rupay”. Check the details before saving.</p><div class="voice-controls"><button class="voice-btn" id="startVoice">🎙️ Start speaking</button><input class="voice-text" id="voiceInput" placeholder="Or type your sentence…"></div><div class="voice-result" id="voiceResult">Your sentence and detected amount will appear here.</div></div><div class="form-actions"><button class="secondary-btn" id="voiceCancel">Cancel</button><button class="primary-btn" id="useVoiceResult">Use this entry</button></div>`,'VOICE ADD');
+ document.getElementById('voiceCancel').onclick=closeSheet;
+ document.getElementById('startVoice').onclick=startSpeech;
+ document.getElementById('voiceInput').addEventListener('input',updateVoicePreview);
+ document.getElementById('useVoiceResult').onclick=()=>{
+  const raw=document.getElementById('voiceInput').value.trim();if(!raw){toast('Say or type what you bought first.');return;}
+  const p=parseVoiceText(raw);if(!p.amount){toast('Could not detect the amount. Please type it in the next screen.');openEntryForm(p.category,null,{item:p.item,qty:p.qty,unit:p.unit,rate:p.rate,amount:0});return;}
+  openEntryForm(p.category,null,p);
+ };
+}
+function updateVoicePreview(){const raw=document.getElementById('voiceInput')?.value||'';if(!raw)return;const p=parseVoiceText(raw);const out=document.getElementById('voiceResult');if(out)out.textContent=`Detected: ${categoryInfo[p.category].label} · ${p.item} · ${p.qty} ${p.unit} · ${p.amount?fmt(p.amount):'Amount not detected'}. You can correct it before saving.`;}
+function startSpeech(){
+ if(window.OurHomeBridge&&window.OurHomeBridge.startUrduSpeech){const b=document.getElementById('startVoice');if(b){b.textContent='Listening…';b.disabled=true;}window.OurHomeBridge.startUrduSpeech();return;}
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){toast('Speech recognition is not available here. Type the sentence instead.');document.getElementById('voiceInput').focus();return;}
+ try{
+  recognition=new SR();recognition.lang='ur-PK';recognition.interimResults=false;recognition.maxAlternatives=1;
+  const btn=document.getElementById('startVoice');btn.textContent='Listening…';btn.disabled=true;
+  recognition.onresult=e=>{const transcript=e.results[0][0].transcript;document.getElementById('voiceInput').value=transcript;updateVoicePreview();};
+  recognition.onerror=()=>toast('Could not hear that clearly. Try again or type it.');
+  recognition.onend=()=>{const b=document.getElementById('startVoice');if(b){b.textContent='🎙️ Start speaking';b.disabled=false;}};
+  recognition.start();
+ }catch(e){toast('Microphone could not start. Please type the entry.');}
+}
+function parseReceiptText(raw){
+ const ignored=/^(?:sub\s*total|subtotal|grand\s*total|total|net\s*total|tax|gst|sales\s*tax|discount|cash|change|balance|amount\s*paid|paid|payment|invoice|receipt|bill\s*no|invoice\s*no|date|time|phone|thank\s*you|cashier|customer|address)\b/i;
+ const amountAtEnd=/(?:rs\.?\s*|pkr\s*)?((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?)\s*(?:rs\.?|pkr)?\s*$/i;
+ const out=[];
+ for(const rawLine of String(raw||'').split(/\r?\n/)){
+  const line=rawLine.replace(/[|]/g,' ').replace(/\s+/g,' ').trim();
+  if(!line||line.length<3||ignored.test(line))continue;
+  const m=amountAtEnd.exec(line);if(!m)continue;
+  const amount=Number(m[1].replace(/,/g,''));if(!Number.isFinite(amount)||amount<=0)continue;
+  let left=line.slice(0,m.index).replace(/\s+/g,' ').trim();
+  // Ignore totals and payment rows even when a shop prints an item label before the total.
+  if(!left||ignored.test(left))continue;
+  let qty=1,unit='pcs',name=left;
+  const q=left.match(/(?:^|\s)(\d+(?:\.\d+)?)\s*(kg|kgs|kilograms?|g|gm|gms|grams?|l|ltr|litre|litres|liter|liters|ml|pcs|pc|pieces?|pack|packs|dozen|dz)\b/i);
+  const countX=left.match(/(?:^|\s)(\d+(?:\.\d+)?)\s*[x×]\s*/i);
+  if(q){qty=Number(q[1]);const u=q[2].toLowerCase();unit=/^kg|^kilogram/.test(u)?'kg':/^g/.test(u)?'g':/^l|^ltr|^lit/.test(u)?'litre':/^ml/.test(u)?'ml':/^dozen|^dz/.test(u)?'dozen':/^pack/.test(u)?'pack':'pcs';name=(left.slice(0,q.index)+left.slice(q.index+q[0].length)).trim();}
+  else if(countX){qty=Number(countX[1]);unit='pcs';name=left.replace(countX[0],' ').trim();}
+  // A leading barcode/serial number is not a product name.
+  name=name.replace(/^\d{5,}\s*/, '').replace(/[,:;\-]+$/,'').trim();
+  if(!name||name.length<2||/^\d+[.,]?\d*$/.test(name))continue;
+  if(name.length>55)name=name.slice(0,55).trim();
+  const rate=qty>0?Number((amount/qty).toFixed(2)):amount;
+  out.push({name,qty:qty||1,unit,rate,amount});
+ }
+ // Avoid treating a receipt's repeated total line as another product.
+ const seen=new Set();
+ return out.filter(x=>{const k=(x.name.toLowerCase()+'|'+x.qty+'|'+x.amount);if(seen.has(k))return false;seen.add(k);return true;}).slice(0,40);
+}
+window.setNativeReceiptText=function(text){
+ const raw=String(text||'').trim();
+ if(!raw){toast('No readable text found. Try a clearer, brighter receipt photo.');return;}
+ const items=parseReceiptText(raw);
+ if(!items.length)toast('Receipt text was read, but item rows were not clear enough to fill automatically. Please review and enter the items manually.');
+ else toast(`${items.length} possible item row(s) found. Check every price before saving.`);
+ openEntryForm('grocery',null,{source:'receipt',rawText:raw,items,note:'Scanned from receipt. Please verify each item and price.'});
+};
+window.setNativeReceiptError=function(message){toast(message||'Could not read this photo. Please choose another image.');};
+function installServiceWorker(){if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});}
+let installPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;});
+// Global interactions
+
+document.addEventListener('click',e=>{
+ const add=e.target.closest('[data-add]');if(add){openEntryForm(add.dataset.add);return;}
+ const page=e.target.closest('[data-page]');if(page){showPage(page.dataset.page);return;}
+ const action=e.target.closest('[data-action]');if(action){const a=action.dataset.action;
+  if(a==='open-add')addMenu();if(a==='voice')openVoice();if(a==='export-menu')openExportMenu();if(a==='scan-receipt'){closeSheet();if(window.OurHomeBridge&&window.OurHomeBridge.pickReceiptImage){window.OurHomeBridge.pickReceiptImage();}else{toast('Receipt scanning is available in the Android app.');}}
+  if(a==='add-item'){const wrap=document.getElementById('itemsRows');if(wrap)wrap.insertAdjacentHTML('beforeend',itemRow());updateItemTotal();}
+  if(a==='remove-item'){action.closest('.item-row')?.remove();updateItemTotal();}
+  if(a==='edit-entry'){const entry=state.entries.find(x=>x.id===action.dataset.id);const ok=!cloudReady||cloudMember?.role==='owner'||cloudMember?.role==='admin'||(cloudMember?.role==='member'&&entry?.createdBy===cloudUser?.id);if(entry&&ok)openEntryForm(entry.category,entry);else toast('You do not have permission to edit this record.');}
+  if(a==='delete-entry'){const entry=state.entries.find(x=>x.id===action.dataset.id);const ok=!cloudReady||cloudMember?.role==='owner'||cloudMember?.role==='admin'||(cloudMember?.role==='member'&&entry?.createdBy===cloudUser?.id);if(entry&&!ok){toast('You do not have permission to delete this record.');return;}if(entry&&confirm(`Delete ${entry.title}?`)){state.entries=state.entries.filter(x=>x.id!==entry.id);audit('deleted',entry);save();closeSheet();renderAll();toast('Record deleted.');}}
+  return;
+ }
+ const ex=e.target.closest('[data-export]');if(ex){handleExport(ex.dataset.export);return;}
+ const member=e.target.closest('[data-member]');if(member){state.currentMember=member.dataset.member;save();closeSheet();renderAll();toast(`Recording as ${state.currentMember}.`);return;}
+ const entry=e.target.closest('[data-entry]');if(entry){openEntryDetails(entry.dataset.entry);return;}
+ const cmp=e.target.closest('[data-compare]');if(cmp){activeCompare=cmp.dataset.compare;document.querySelectorAll('[data-compare]').forEach(b=>b.classList.toggle('selected',b===cmp));renderComparisonItems();return;}
+});
+document.getElementById('mainAddBtn').addEventListener('click',addMenu);
+document.getElementById('closeSheet').addEventListener('click',closeSheet);
+overlay.addEventListener('click',e=>{if(e.target===overlay)closeSheet();});
+document.getElementById('profileBtn').addEventListener('click',switchMember);
+document.getElementById('notificationsBtn').addEventListener('click',()=>toast(cloudReady?'Live updates are active while the app is open. Background push notifications require a separate notification service setup.':'Connect the shared family cloud to receive live updates.'));
+document.getElementById('reportMonth').addEventListener('change',renderReports);
+document.getElementById('reportCategory').addEventListener('change',renderReports);
+document.getElementById('activitySearch').addEventListener('input',renderActivity);
+document.getElementById('activityFilter').addEventListener('change',renderActivity);
+['settingHouse','settingBudget','settingMilkRate','settingFuelRate'].forEach(key=>document.getElementById(key).addEventListener('change',()=>{
+ if(cloudReady&&cloudMember?.role==='viewer'){toast('This account has view-only access.');renderSettings();return;}
+ state.settings.household=document.getElementById('settingHouse').value.trim()||'Our Home';state.settings.budget=Number(document.getElementById('settingBudget').value||0);state.settings.milkRate=Number(document.getElementById('settingMilkRate').value||0);state.settings.fuelRate=Number(document.getElementById('settingFuelRate').value||0);save();renderHome();toast('Settings updated.');
+}));
+document.getElementById('settingEasyMode').addEventListener('change',e=>{state.settings.easyMode=e.target.checked;save();renderSettings();toast(e.target.checked?'Ammi-friendly mode is on.':'Standard view restored.');});
+document.getElementById('addMemberBtn').addEventListener('click',addMember);
+document.getElementById('resetDemoBtn').addEventListener('click',resetDemo);
+// Shared cloud sync registers network reconnect handlers below.
+// Recalculate item rows while typing
+
+document.addEventListener('input',e=>{if(e.target.matches('[data-item-field],#entryForm input[name="qty"],#entryForm input[name="rate"]'))updateItemTotal();});
+
+
+  
+// Our Home v0.3: Supabase Auth + shared household rows + realtime + local offline queue.
+const CLOUD_CONFIG_KEY='our-home-cloud-config-v1';
+const CLOUD_PENDING_KEY='our-home-cloud-pending-v1';
+const CLOUD_LINK_KEY='our-home-cloud-household-v1';
+let cloudClient=null,cloudUser=null,cloudHouseholdId=null,cloudMember=null,cloudChannel=null;
+let cloudReady=false,cloudPushRunning=false;
+let lastSavedState=JSON.parse(JSON.stringify(state));
+let pendingSync=(()=>{try{return JSON.parse(localStorage.getItem(CLOUD_PENDING_KEY))||{entries:{},audits:{},settings:false};}catch(_){return {entries:{},audits:{},settings:false};}})();
+const cloneState=x=>JSON.parse(JSON.stringify(x));
+function persistPending(){localStorage.setItem(CLOUD_PENDING_KEY,JSON.stringify(pendingSync));}
+function persistLocal(){localStorage.setItem(STORE_KEY,JSON.stringify(state));lastSavedState=cloneState(state);}
+function cloudConfig(){try{return JSON.parse(localStorage.getItem(CLOUD_CONFIG_KEY))||{};}catch(_){return {};}}
+function setCloudStatus(label,live=false){const el=document.getElementById('connectionBadge');if(el)el.innerHTML=`<span class="status-dot" style="background:${live?'#71a77d':'#c58b4a'}"></span>${escapeHTML(label)}`;}
+function save(){
+  const before=lastSavedState||{entries:[],audit:[],settings:{}};
+  localStorage.setItem(STORE_KEY,JSON.stringify(state));
+  if((cloudReady||localStorage.getItem(CLOUD_LINK_KEY))){
+    const oldMap=new Map((before.entries||[]).map(e=>[String(e.id),e]));
+    const newMap=new Map((state.entries||[]).map(e=>[String(e.id),e]));
+    for(const [key,e] of newMap)if(JSON.stringify(oldMap.get(key))!==JSON.stringify(e))pendingSync.entries[key]={deleted:false,entry:cloneState(e)};
+    for(const [key,e] of oldMap)if(!newMap.has(key))pendingSync.entries[key]={deleted:true,entry:cloneState(e),updatedAt:new Date().toISOString()};
+    const auditIds=new Set((before.audit||[]).map(a=>String(a.id)));
+    for(const a of (state.audit||[]))if(!auditIds.has(String(a.id)))pendingSync.audits[String(a.id)]=cloneState(a);
+    const oldShared={...(before.settings||{})},newShared={...(state.settings||{})};delete oldShared.easyMode;delete newShared.easyMode;if(JSON.stringify(oldShared)!==JSON.stringify(newShared))pendingSync.settings=true;
+    persistPending();flushPending();
+  }
+  lastSavedState=cloneState(state);
+}
+function renderCloudPanel(){
+  const host=document.getElementById('cloudActions');if(!host)return;
+  if(cloudClient&&!cloudUser){host.innerHTML=`<div class="cloud-form-grid"><label class="field-label">Your name<input class="field-input" id="cloudDisplayName" placeholder="e.g. Faseeh"></label><label class="field-label">Email<input class="field-input" id="cloudEmail" type="email" placeholder="you@example.com"></label><label class="field-label">Password<input class="field-input" id="cloudPassword" type="password" placeholder="At least 8 characters"></label></div><div class="cloud-actions"><button class="primary-btn" id="cloudSignIn">Sign in</button><button class="secondary-btn" id="cloudSignUp">Create account</button></div><p class="helper">Each family member gets their own email and password.</p>`;return;}
+  if(cloudUser&&!cloudHouseholdId){host.innerHTML=`<p class="cloud-user-line">Signed in: <strong>${escapeHTML(cloudUser.email||'Family account')}</strong></p><label class="field-label">Household name<input class="field-input" id="cloudHouseName" value="Our Home"></label><button class="primary-btn cloud-wide" id="cloudCreateHouse">Create Our Home household</button><div class="cloud-separator">OR JOIN YOUR FAMILY</div><label class="field-label">One-time invite code<input class="field-input" id="cloudJoinCode" placeholder="10-character code"></label><button class="secondary-btn cloud-wide" id="cloudJoinHouse">Join household</button><button class="text-btn cloud-wide" id="cloudSignOut">Sign out</button>`;return;}
+  if(cloudUser&&cloudHouseholdId){host.innerHTML=`<div class="cloud-connected"><span class="cloud-live-dot"></span><div><strong>Shared household connected</strong><small>${escapeHTML(state.settings.household||'Our Home')} · ${escapeHTML(cloudMember?.role||'member')}</small></div></div><p class="cloud-user-line">Signed in as <strong>${escapeHTML(cloudMember?.display_name||'Family member')}</strong> · ${escapeHTML(cloudUser.email||'')}</p><div id="cloudMemberList" class="members-list"></div>${['owner','admin'].includes(cloudMember?.role)?`<div class="cloud-invite-box"><label class="field-label">New member permission<select class="field-select" id="cloudInviteRole"><option value="member">Member · add and edit own records</option>${cloudMember?.role==='owner'?'<option value="admin">Admin · manage all records and invites</option>':''}<option value="viewer">Viewer · view only</option></select></label><button class="secondary-btn cloud-wide" id="cloudMakeInvite">Generate one-time invite code</button><div id="cloudInviteResult"></div></div>`:''}<button class="text-btn cloud-wide" id="cloudSignOut">Sign out of Our Home</button>`;renderCloudMemberList();return;}
+  host.innerHTML='<p class="helper">Save your Supabase project settings, then sign in.</p>';
+}
+function showCloudError(error){let m=error?.message||String(error||'Unknown error');if(/invalid login credentials/i.test(m))m='Email or password is incorrect.';else if(/email not confirmed/i.test(m))m='Confirm your email, then sign in.';else if(/Failed to fetch|NetworkError/i.test(m))m='Could not reach Supabase. Check internet and project URL.';toast(m);}
+async function configureCloud(){
+  const url=String(document.getElementById('cloudUrl')?.value||'').trim().replace(/\/$/,'');
+  const key=String(document.getElementById('cloudPublishableKey')?.value||'').trim();
+  if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)){toast('Enter your Supabase project URL.');return;}
+  if(key.length<20){toast('Enter your Supabase publishable key.');return;}
+  if(!window.supabase?.createClient){toast('Cloud library is not loaded. Reopen the app while online.');return;}
+  localStorage.setItem(CLOUD_CONFIG_KEY,JSON.stringify({url,key}));
+  cloudClient=window.supabase.createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+  try{const {data,error}=await cloudClient.auth.getSession();if(error)throw error;cloudUser=data.session?.user||null;if(cloudUser)await attachAccount();else{renderCloudPanel();setCloudStatus('Cloud configured · sign in');toast('Cloud project connected. Sign in or create an account.');}}catch(e){showCloudError(e);}
+}
+async function signUpCloud(){
+  const email=String(document.getElementById('cloudEmail')?.value||'').trim();const password=String(document.getElementById('cloudPassword')?.value||'');const name=String(document.getElementById('cloudDisplayName')?.value||'').trim();
+  if(!email||!name||password.length<8){toast('Enter name, email and password (8 characters minimum).');return;}
+  try{const {data,error}=await cloudClient.auth.signUp({email,password,options:{data:{display_name:name}}});if(error)throw error;if(!data.session){toast('Account created. Confirm the email, then return to sign in.');return;}cloudUser=data.user;await attachAccount();}catch(e){showCloudError(e);}
+}
+async function signInCloud(){
+  const email=String(document.getElementById('cloudEmail')?.value||'').trim();const password=String(document.getElementById('cloudPassword')?.value||'');
+  if(!email||!password){toast('Enter email and password.');return;}
+  try{const {data,error}=await cloudClient.auth.signInWithPassword({email,password});if(error)throw error;cloudUser=data.user;await attachAccount();}catch(e){showCloudError(e);}
+}
+async function attachAccount(){
+  if(!cloudClient||!cloudUser)return;
+  const {data,error}=await cloudClient.from('household_members').select('household_id,user_id,display_name,role').eq('user_id',cloudUser.id).limit(1).maybeSingle();if(error)throw error;
+  if(!data){cloudHouseholdId=null;cloudMember=null;cloudReady=false;renderCloudPanel();setCloudStatus('Signed in · create or join');return;}
+  cloudHouseholdId=data.household_id;cloudMember=data;localStorage.setItem(CLOUD_LINK_KEY,JSON.stringify({householdId:cloudHouseholdId,userId:cloudUser.id}));
+  await pullSnapshot();await subscribeRealtime();renderAll();renderCloudPanel();setCloudStatus('Shared live · connected',true);toast('Our Home family data is connected.');
+}
+async function createHousehold(){
+  const name=String(document.getElementById('cloudHouseName')?.value||'Our Home').trim()||'Our Home';const display=String(cloudUser?.user_metadata?.display_name||cloudUser?.email?.split('@')[0]||'Owner');
+  try{const {data,error}=await cloudClient.rpc('create_household',{p_household_name:name,p_display_name:display});if(error)throw error;cloudHouseholdId=data;state.settings.household=name;for(const e of state.entries)pendingSync.entries[String(e.id)]={deleted:false,entry:cloneState(e)};for(const a of state.audit)pendingSync.audits[String(a.id)]=cloneState(a);pendingSync.settings=true;persistPending();await attachAccount();toast('Household created. Make an invite code for Ammi and Abu.');}catch(e){showCloudError(e);}
+}
+async function joinHousehold(){
+  const code=String(document.getElementById('cloudJoinCode')?.value||'').trim().toUpperCase();const display=String(cloudUser?.user_metadata?.display_name||cloudUser?.email?.split('@')[0]||'Family member');if(code.length<6){toast('Enter the invite code.');return;}
+  const importLocal=state.entries.length?confirm('This phone has local records. Press OK to merge them into the shared family ledger, or Cancel to use only existing family data.'):false;
+  const localEntries=importLocal?cloneState(state.entries):[],localAudit=importLocal?cloneState(state.audit):[];
+  try{const {data,error}=await cloudClient.rpc('join_household',{p_code:code,p_display_name:display});if(error)throw error;pendingSync={entries:{},audits:{},settings:false};for(const e of localEntries)pendingSync.entries[String(e.id)]={deleted:false,entry:e};for(const a of localAudit)pendingSync.audits[String(a.id)]=a;persistPending();await attachAccount();toast('You joined the shared household.');}catch(e){showCloudError(e);}
+}
+async function loadCloudMembers(){
+  if(!cloudReady||!cloudHouseholdId)return;const host=document.getElementById('cloudMemberList');if(!host)return;
+  const {data,error}=await cloudClient.from('household_members').select('display_name,role').eq('household_id',cloudHouseholdId).order('joined_at');if(error){host.innerHTML='<p class="helper">Could not load family members.</p>';return;}
+  state.members=(data||[]).map(m=>({name:m.display_name,role:m.role[0].toUpperCase()+m.role.slice(1)}));host.innerHTML=(data||[]).map(m=>`<div class="member-row"><span class="avatar">${escapeHTML(m.display_name.slice(0,1).toUpperCase())}</span><div><strong>${escapeHTML(m.display_name)}</strong><small>Separate secure account</small></div><span class="member-role">${escapeHTML(m.role)}</span></div>`).join('');persistLocal();
+}
+async function makeInvite(){
+  const role=document.getElementById('cloudInviteRole')?.value||'member';try{const {data,error}=await cloudClient.rpc('create_join_code',{p_role:role});if(error)throw error;const host=document.getElementById('cloudInviteResult');if(host)host.innerHTML=`<div class="invite-code"><strong>${escapeHTML(data)}</strong><button class="small-outline" id="copyCloudInvite">Copy code</button><small>One use · expires in 7 days · send privately</small></div>`;document.getElementById('copyCloudInvite')?.addEventListener('click',()=>{if(navigator.clipboard?.writeText)navigator.clipboard.writeText(String(data)).then(()=>toast('Invite code copied.')).catch(()=>toast('Invite code: '+data));else toast('Invite code: '+data);});}catch(e){showCloudError(e);}
+}
+async function signOutCloud(){
+  if(Object.keys(pendingSync.entries||{}).length||Object.keys(pendingSync.audits||{}).length||pendingSync.settings){await flushPending();if(Object.keys(pendingSync.entries||{}).length||Object.keys(pendingSync.audits||{}).length||pendingSync.settings){toast('Sync pending. Reconnect to internet before signing out.');return;}}
+  try{if(cloudChannel)await cloudClient.removeChannel(cloudChannel);await cloudClient.auth.signOut();}catch(_){}
+  cloudUser=null;cloudHouseholdId=null;cloudMember=null;cloudReady=false;cloudChannel=null;localStorage.removeItem(CLOUD_LINK_KEY);pendingSync={entries:{},audits:{},settings:false};persistPending();state=defaultState();persistLocal();renderAll();renderCloudPanel();setCloudStatus('Signed out · local only');toast('Signed out and cleared the shared cache from this phone.');
+}
+function entryToRow(e){return {household_id:cloudHouseholdId,entry_id:String(e.id),category:e.category,title:e.title,amount:Number(e.amount||0),items:e.items||[],entry_date:e.date,member_name:e.member||state.currentMember,meta:e.meta||{},created_by:cloudUser.id,created_at:e.createdAt||new Date().toISOString(),updated_at:e.updatedAt||new Date().toISOString(),deleted:false};}
+function rowToEntry(r){return {id:r.entry_id,category:r.category,title:r.title,amount:Number(r.amount||0),items:r.items||[],date:r.entry_date,member:r.member_name,createdAt:r.created_at,updatedAt:r.updated_at,meta:r.meta||{},createdBy:r.created_by};}
+function auditToRow(a){return {household_id:cloudHouseholdId,audit_id:String(a.id),action:a.action,entry_title:a.entryTitle,category:a.category,by_name:a.by,actor_id:cloudUser.id,at:a.at||new Date().toISOString()};}
+function rowToAudit(a){return {id:a.audit_id,action:a.action,entryTitle:a.entry_title,category:a.category,by:a.by_name,at:a.at};}
+async function fetchAllPages(queryFactory,batchSize=500){
+  const rows=[];let offset=0;
+  while(true){const {data,error}=await queryFactory().range(offset,offset+batchSize-1);if(error)throw error;const page=data||[];rows.push(...page);if(page.length<batchSize)break;offset+=batchSize;}
+  return rows;
+}
+async function pullSnapshot(){
+  const [entries,audits,sr,members]=await Promise.all([
+    fetchAllPages(()=>cloudClient.from('household_entries').select('*').eq('household_id',cloudHouseholdId).eq('deleted',false).order('entry_date',{ascending:false})),
+    fetchAllPages(()=>cloudClient.from('household_audit').select('*').eq('household_id',cloudHouseholdId).order('at',{ascending:false})),
+    cloudClient.from('household_settings').select('settings').eq('household_id',cloudHouseholdId).maybeSingle(),
+    fetchAllPages(()=>cloudClient.from('household_members').select('display_name,role').eq('household_id',cloudHouseholdId).order('joined_at'))
+  ]);if(sr.error)throw sr.error;
+  const em=new Map(entries.map(r=>[String(r.entry_id),rowToEntry(r)]));for(const [k,op] of Object.entries(pendingSync.entries||{})){if(op.deleted)em.delete(k);else if(op.entry)em.set(k,op.entry);}
+  const am=new Map(audits.map(r=>[String(r.audit_id),rowToAudit(r)]));for(const [k,a] of Object.entries(pendingSync.audits||{}))am.set(k,a);
+  const localSettings=cloneState(state.settings);const easy=!!localSettings.easyMode;state.entries=[...em.values()];state.audit=[...am.values()].sort((a,b)=>String(b.at).localeCompare(String(a.at)));state.settings={...localSettings,...(sr.data?.settings||{}),easyMode:easy};if(pendingSync.settings)state.settings={...state.settings,...localSettings};state.members=members.map(m=>({name:m.display_name,role:m.role[0].toUpperCase()+m.role.slice(1)}));state.currentMember=cloudMember?.display_name||state.currentMember;persistLocal();cloudReady=true;await flushPending();
+}
+async function flushPending(){
+  if(cloudPushRunning||!cloudReady||!navigator.onLine||!cloudClient||!cloudHouseholdId||!cloudUser)return;cloudPushRunning=true;let completed=false;
+  try{
+    for(const [key,op] of Object.entries({...pendingSync.entries})){
+      const opFingerprint=JSON.stringify(op);
+      if(op.deleted){const {error}=await cloudClient.from('household_entries').update({deleted:true,updated_at:op.updatedAt||new Date().toISOString()}).eq('household_id',cloudHouseholdId).eq('entry_id',key);if(error)throw error;}
+      else if(op.entry){const row=entryToRow(op.entry);const {data:old,error:findError}=await cloudClient.from('household_entries').select('id').eq('household_id',cloudHouseholdId).eq('entry_id',key).maybeSingle();if(findError)throw findError;let r;if(old)r=await cloudClient.from('household_entries').update({category:row.category,title:row.title,amount:row.amount,items:row.items,entry_date:row.entry_date,meta:row.meta,updated_at:row.updated_at,deleted:false}).eq('household_id',cloudHouseholdId).eq('entry_id',key).select('created_by,member_name').single();else r=await cloudClient.from('household_entries').insert(row).select('created_by,member_name').single();if(r.error)throw r.error;const localEntry=state.entries.find(e=>String(e.id)===key);if(localEntry&&r.data){localEntry.createdBy=r.data.created_by;localEntry.member=r.data.member_name;persistLocal();}}
+      if(JSON.stringify(pendingSync.entries[key])===opFingerprint)delete pendingSync.entries[key];persistPending();
+    }
+    for(const [key,a] of Object.entries({...pendingSync.audits})){const {error}=await cloudClient.from('household_audit').insert(auditToRow(a));if(error&&error.code!=='23505')throw error;const localAudit=state.audit.find(x=>String(x.id)===String(key));if(localAudit){localAudit.by=cloudMember?.display_name||state.currentMember;persistLocal();}if(JSON.stringify(pendingSync.audits[key])===JSON.stringify(a))delete pendingSync.audits[key];persistPending();}
+    if(pendingSync.settings){const {error}=await cloudClient.from('household_settings').upsert({household_id:cloudHouseholdId,settings:state.settings,updated_by:cloudUser.id,updated_at:new Date().toISOString()},{onConflict:'household_id'});if(error)throw error;pendingSync.settings=false;persistPending();}
+    setCloudStatus('Shared live · synced',true);completed=true;
+  }catch(e){setCloudStatus('Offline · sync pending');console.warn('Our Home sync retry:',e?.message||e);}finally{cloudPushRunning=false;if(completed&&(Object.keys(pendingSync.entries||{}).length||Object.keys(pendingSync.audits||{}).length||pendingSync.settings))setTimeout(()=>flushPending(),0);}
+}
+async function subscribeRealtime(){
+  if(cloudChannel)try{await cloudClient.removeChannel(cloudChannel);}catch(_){}cloudReady=true;
+  cloudChannel=cloudClient.channel('our-home-'+cloudHouseholdId)
+   .on('postgres_changes',{event:'*',schema:'public',table:'household_entries',filter:`household_id=eq.${cloudHouseholdId}`},p=>{const r=p.new||p.old;if(!r?.entry_id)return;const key=String(r.entry_id);if(pendingSync.entries[key])return;const i=state.entries.findIndex(e=>String(e.id)===key);if(r.deleted){if(i>=0)state.entries.splice(i,1);}else{const x=rowToEntry(r);if(i<0)state.entries.push(x);else if(String(state.entries[i].updatedAt||'')<=String(x.updatedAt||''))state.entries[i]=x;}persistLocal();renderAll();if(r.created_by!==cloudUser.id)toast(`${r.member_name||'A family member'} updated the ledger.`);})
+   .on('postgres_changes',{event:'INSERT',schema:'public',table:'household_audit',filter:`household_id=eq.${cloudHouseholdId}`},p=>{const a=rowToAudit(p.new);if(!state.audit.some(x=>String(x.id)===String(a.id))){state.audit.unshift(a);persistLocal();renderActivity();}})
+   .on('postgres_changes',{event:'UPDATE',schema:'public',table:'household_settings',filter:`household_id=eq.${cloudHouseholdId}`},p=>{if(pendingSync.settings)return;const easy=state.settings.easyMode;state.settings={...state.settings,...p.new.settings,easyMode:easy};persistLocal();renderAll();toast('Household settings updated.');})
+   .on('postgres_changes',{event:'INSERT',schema:'public',table:'household_members',filter:`household_id=eq.${cloudHouseholdId}`},()=>loadCloudMembers())
+   .subscribe(status=>{if(status==='SUBSCRIBED')setCloudStatus('Shared live · connected',true);if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')setCloudStatus('Sync connection interrupted');});
+}
+function renderCloudMemberList(){const el=document.getElementById('cloudMemberList');if(!el)return;el.innerHTML=(state.members||[]).map(m=>`<div class="member-row"><span class="avatar">${escapeHTML(m.name.slice(0,1).toUpperCase())}</span><div><strong>${escapeHTML(m.name)}</strong><small>Separate account</small></div><span class="member-role">${escapeHTML(m.role)}</span></div>`).join('');}
+async function loadCloudMembers(){if(!cloudReady)return;const {data,error}=await cloudClient.from('household_members').select('display_name,role').eq('household_id',cloudHouseholdId).order('joined_at');if(error)return;state.members=(data||[]).map(m=>({name:m.display_name,role:m.role[0].toUpperCase()+m.role.slice(1)}));persistLocal();renderCloudMemberList();}
+function renderSettingsCloud(){renderCloudPanel();}
+function loadCloudSdkAndInitialize(){if(window.supabase?.createClient){initializeCloud();return;}if(document.getElementById('ourhome-supabase-sdk'))return;const sc=document.createElement('script');sc.id='ourhome-supabase-sdk';sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';sc.onload=initializeCloud;sc.onerror=()=>{sc.remove();toast('Cloud library did not load. Offline records remain on this phone.');};document.head.appendChild(sc);}
+function initializeCloud(){const cfg=cloudConfig();const u=document.getElementById('cloudUrl'),k=document.getElementById('cloudPublishableKey');if(u)u.value=cfg.url||'';if(k)k.value=cfg.key||'';renderCloudPanel();if(cfg.url&&cfg.key&&window.supabase?.createClient){cloudClient=window.supabase.createClient(cfg.url,cfg.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});cloudClient.auth.getSession().then(async({data,error})=>{if(error)throw error;cloudUser=data.session?.user||null;if(cloudUser)await attachAccount();else setCloudStatus('Cloud configured · sign in');}).catch(showCloudError);}}
+
+document.getElementById('cloudConnectBtn')?.addEventListener('click',configureCloud);
+document.getElementById('cloudActions')?.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='cloudSignIn')await signInCloud();if(b.id==='cloudSignUp')await signUpCloud();if(b.id==='cloudCreateHouse')await createHousehold();if(b.id==='cloudJoinHouse')await joinHousehold();if(b.id==='cloudMakeInvite')await makeInvite();if(b.id==='cloudSignOut')await signOutCloud();});
+window.addEventListener('online',async()=>{if(!cloudClient&&cloudConfig().url){loadCloudSdkAndInitialize();return;}if(cloudClient&&cloudUser&&!cloudReady){try{await attachAccount();return;}catch(e){showCloudError(e);return;}}if(cloudReady){pullSnapshot().then(()=>{renderAll();setCloudStatus('Shared live · synced',true);}).catch(showCloudError);}else renderHome();});
+window.addEventListener('offline',()=>setCloudStatus(cloudReady?'Offline · changes queued':'Offline · local only'));
+
+loadCloudSdkAndInitialize();
+installServiceWorker();renderAll();
+
+</script>
+</body>
+</html>

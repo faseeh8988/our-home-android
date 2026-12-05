@@ -1,0 +1,47 @@
+OUR HOME v0.4 — SHARED FAMILY CLOUD SETUP (NO LAPTOP SOFTWARE)
+
+WHAT THIS DOES
+- One shared Our Home household ledger for all invited family accounts.
+- Each person signs in with their own email and password.
+- Grocery, milk, petrol, shopping, expenses, settings and activity history are shared.
+- Other connected phones receive foreground live updates while Our Home is open.
+- If internet drops after the household is connected, changes are kept locally and queued for sync when internet returns.
+- Owner/admin can generate one-use invitation codes for admin, member or view-only access.
+- Row Level Security in the included SQL keeps households separate.
+
+ONE-TIME OWNER SETUP
+1. Open https://supabase.com/ and create/sign in to your own account.
+2. Create a new project. Choose the Free plan if it is available for your account and region. Store the database password somewhere private; the app does not need it.
+3. Wait for the project to finish provisioning. Open the project's SQL Editor.
+4. Open the included file supabase-schema.sql on your computer, copy the entire SQL file, paste it into a new SQL query in Supabase, and press Run.
+5. Open Project Settings > API (or API Keys). Copy the Project URL and the publishable key. A legacy anon key is also accepted. Do NOT copy the service_role key. If your project has an Exposed schemas setting under API settings, keep public enabled.
+6. Build/install the Our Home APK using BUILD-APK-NO-INSTALL.txt.
+7. Open Our Home > Settings > Shared family cloud. Paste the Project URL and publishable key, then press Save project & connect.
+8. Create your first account with your name, email and a password of at least 8 characters. Confirm the email if Supabase asks you to.
+9. After signing in, create the Our Home household. This account becomes Owner.
+10. Open Settings > Shared family cloud. Choose Member, Admin or Viewer and press Generate one-time invite code.
+11. Send the code privately to one family member. That person installs the same APK, enters the same Project URL and publishable key, creates their own account, enters the invite code and presses Join household.
+12. Repeat for each family member. A code can be used once and expires after 7 days. Generate a separate code for each person.
+
+IMPORTANT SECURITY NOTES
+- Only the Project URL and publishable key belong in the app. The publishable/anon key is designed for client apps; database safety comes from the SQL policies.
+- NEVER put a service_role key, database password, or personal Supabase dashboard password in the app, a GitHub repository, or a screenshot.
+- Do not disable Row Level Security. The supplied schema enables RLS and defines household membership policies.
+- Use separate accounts for each person. Each email account can join only one Our Home household. Do not share one email/password between phones.
+- Keep a JSON export backup. The free cloud plan is not a substitute for independent backups.
+
+LIVE VS OFFLINE
+- When online, inserts/edits/deletes and settings update the other phones through Supabase Realtime.
+- When a phone is offline after it has connected before, changes are stored locally and queued; they sync when it reconnects.
+- No internet means no instant updates to other phones. The phone still shows its local working copy.
+- If the same expense is edited on two phones while one is offline, the later synchronized update can replace the earlier one. Review the activity history and backups; a future conflict-review screen is recommended.
+- Realtime changes and toast alerts are active while the app is open. Background push notifications when the app is closed are NOT included yet; they require a separately configured push service.
+
+NOT INCLUDED YET
+- Urdu/Arabic-script OCR. Current free on-device OCR recognizes Latin-script printed receipts; it does not claim accurate Urdu-script recognition.
+- Background push notifications (app closed).
+- Admin actions to remove a member/change an existing member's role (invite-time roles are supported).
+- Conflict-resolution review screen for two simultaneous edits to the same expense.
+
+FREE PLAN REALITY
+Supabase currently lists a $0 Free plan with quotas, including 500 MB database size, 1 GB file storage, 2 million Realtime messages/month and 200 peak concurrent connections. Free projects can pause after one week of inactivity. These are quotas, not unlimited service, and can change. Check the provider's pricing page before relying on long-term availability: https://supabase.com/pricing

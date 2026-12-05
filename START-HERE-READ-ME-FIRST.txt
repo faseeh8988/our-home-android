@@ -1,0 +1,31 @@
+OUR HOME v0.4 — READ THIS FIRST
+
+WHAT IS FREE
+- The app itself has no subscription or in-app purchases.
+- Supabase: choose only the $0 Free plan. Never choose Pro and do not add a payment card. Free projects can pause after a week of very low activity; a paused project can be resumed in the dashboard.
+- GitHub Actions: use a PUBLIC repository and standard ubuntu-latest runner; standard hosted runners are free for public repos. The code repository is public, but household data stays in the private Supabase database protected by RLS. Never upload family records or private passwords to GitHub.
+- Receipt OCR: Google ML Kit is free and runs on the phone, offline. v0.4 supports Latin/English printed text, not Urdu/Arabic-script text. Check OCR suggestions before saving.
+- No paid OCR API, no AI API, no paid hosting, no developer subscription.
+
+DO THIS IN ORDER
+1. Download this ZIP and extract it with Windows Extract All.
+2. Create a PUBLIC GitHub repository named our-home-android. Public source is required for free standard GitHub-hosted APK builds. Do not put family data, passwords, database passwords or service_role keys in it.
+3. Upload everything inside the extracted our-home-android folder, including .github/workflows/build-apk.yml. Commit to main.
+4. In GitHub > Actions, open Build Our Home APK. Wait for a green Success result.
+5. Open the successful run > Artifacts > Our-Home-Android-APK. Download and extract it.
+6. Transfer app-debug.apk to each family Android phone and install.
+7. One family owner creates a Supabase account and a project on the FREE plan only. No payment card should be added.
+8. In the Supabase dashboard > SQL Editor, paste the entire supabase-schema.sql file and Run it once.
+9. In Project Settings > API, copy Project URL and publishable key (or legacy anon key). NEVER use service_role.
+10. On each phone, open Our Home > Settings > Shared family cloud. Enter the same Project URL and publishable key, then Save & connect.
+11. On the first phone create an account and household; it becomes Owner. Generate a one-time invite code for each family member.
+12. Each other family member creates their own login on their phone and joins with their own invite code.
+
+RECEIPT SCANNING
+Add (+) > Scan grocery slip > choose a clear photo. The OCR reads printed Latin/English text on the device. It proposes rows; check/edit item names, quantity and price before pressing Save. Urdu/Arabic-script OCR is not included in this version.
+
+IMPORTANT LIMITS
+- Supabase Free is not unlimited and may pause a project after a week of very low activity. This does not mean the app itself charges money; resume the free project if paused.
+- Real-time updates are received while the app is open and online. Closed-app push notifications are not included in this version.
+- Offline changes sync after reconnecting; they cannot appear instantly on other phones while the device is offline.
+- Keep JSON backups. No cloud service offers an absolute zero-risk guarantee.

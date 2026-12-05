@@ -1,0 +1,134 @@
+// Our Home v0.3: Supabase Auth + shared household rows + realtime + local offline queue.
+const CLOUD_CONFIG_KEY='our-home-cloud-config-v1';
+const CLOUD_PENDING_KEY='our-home-cloud-pending-v1';
+const CLOUD_LINK_KEY='our-home-cloud-household-v1';
+let cloudClient=null,cloudUser=null,cloudHouseholdId=null,cloudMember=null,cloudChannel=null;
+let cloudReady=false,cloudPushRunning=false;
+let lastSavedState=JSON.parse(JSON.stringify(state));
+let pendingSync=(()=>{try{return JSON.parse(localStorage.getItem(CLOUD_PENDING_KEY))||{entries:{},audits:{},settings:false};}catch(_){return {entries:{},audits:{},settings:false};}})();
+const cloneState=x=>JSON.parse(JSON.stringify(x));
+function persistPending(){localStorage.setItem(CLOUD_PENDING_KEY,JSON.stringify(pendingSync));}
+function persistLocal(){localStorage.setItem(STORE_KEY,JSON.stringify(state));lastSavedState=cloneState(state);}
+function cloudConfig(){try{return JSON.parse(localStorage.getItem(CLOUD_CONFIG_KEY))||{};}catch(_){return {};}}
+function setCloudStatus(label,live=false){const el=document.getElementById('connectionBadge');if(el)el.innerHTML=`<span class="status-dot" style="background:${live?'#71a77d':'#c58b4a'}"></span>${escapeHTML(label)}`;}
+function save(){
+  const before=lastSavedState||{entries:[],audit:[],settings:{}};
+  localStorage.setItem(STORE_KEY,JSON.stringify(state));
+  if((cloudReady||localStorage.getItem(CLOUD_LINK_KEY))){
+    const oldMap=new Map((before.entries||[]).map(e=>[String(e.id),e]));
+    const newMap=new Map((state.entries||[]).map(e=>[String(e.id),e]));
+    for(const [key,e] of newMap)if(JSON.stringify(oldMap.get(key))!==JSON.stringify(e))pendingSync.entries[key]={deleted:false,entry:cloneState(e)};
+    for(const [key,e] of oldMap)if(!newMap.has(key))pendingSync.entries[key]={deleted:true,entry:cloneState(e),updatedAt:new Date().toISOString()};
+    const auditIds=new Set((before.audit||[]).map(a=>String(a.id)));
+    for(const a of (state.audit||[]))if(!auditIds.has(String(a.id)))pendingSync.audits[String(a.id)]=cloneState(a);
+    const oldShared={...(before.settings||{})},newShared={...(state.settings||{})};delete oldShared.easyMode;delete newShared.easyMode;if(JSON.stringify(oldShared)!==JSON.stringify(newShared))pendingSync.settings=true;
+    persistPending();flushPending();
+  }
+  lastSavedState=cloneState(state);
+}
+function renderCloudPanel(){
+  const host=document.getElementById('cloudActions');if(!host)return;
+  if(cloudClient&&!cloudUser){host.innerHTML=`<div class="cloud-form-grid"><label class="field-label">Your name<input class="field-input" id="cloudDisplayName" placeholder="e.g. Faseeh"></label><label class="field-label">Email<input class="field-input" id="cloudEmail" type="email" placeholder="you@example.com"></label><label class="field-label">Password<input class="field-input" id="cloudPassword" type="password" placeholder="At least 8 characters"></label></div><div class="cloud-actions"><button class="primary-btn" id="cloudSignIn">Sign in</button><button class="secondary-btn" id="cloudSignUp">Create account</button></div><p class="helper">Each family member gets their own email and password.</p>`;return;}
+  if(cloudUser&&!cloudHouseholdId){host.innerHTML=`<p class="cloud-user-line">Signed in: <strong>${escapeHTML(cloudUser.email||'Family account')}</strong></p><label class="field-label">Household name<input class="field-input" id="cloudHouseName" value="Our Home"></label><button class="primary-btn cloud-wide" id="cloudCreateHouse">Create Our Home household</button><div class="cloud-separator">OR JOIN YOUR FAMILY</div><label class="field-label">One-time invite code<input class="field-input" id="cloudJoinCode" placeholder="10-character code"></label><button class="secondary-btn cloud-wide" id="cloudJoinHouse">Join household</button><button class="text-btn cloud-wide" id="cloudSignOut">Sign out</button>`;return;}
+  if(cloudUser&&cloudHouseholdId){host.innerHTML=`<div class="cloud-connected"><span class="cloud-live-dot"></span><div><strong>Shared household connected</strong><small>${escapeHTML(state.settings.household||'Our Home')} · ${escapeHTML(cloudMember?.role||'member')}</small></div></div><p class="cloud-user-line">Signed in as <strong>${escapeHTML(cloudMember?.display_name||'Family member')}</strong> · ${escapeHTML(cloudUser.email||'')}</p><div id="cloudMemberList" class="members-list"></div>${['owner','admin'].includes(cloudMember?.role)?`<div class="cloud-invite-box"><label class="field-label">New member permission<select class="field-select" id="cloudInviteRole"><option value="member">Member · add and edit own records</option><option value="admin">Admin · manage all records and invites</option><option value="viewer">Viewer · view only</option></select></label><button class="secondary-btn cloud-wide" id="cloudMakeInvite">Generate one-time invite code</button><div id="cloudInviteResult"></div></div>`:''}<button class="text-btn cloud-wide" id="cloudSignOut">Sign out of Our Home</button>`;renderCloudMemberList();return;}
+  host.innerHTML='<p class="helper">Save your Supabase project settings, then sign in.</p>';
+}
+function showCloudError(error){let m=error?.message||String(error||'Unknown error');if(/invalid login credentials/i.test(m))m='Email or password is incorrect.';else if(/email not confirmed/i.test(m))m='Confirm your email, then sign in.';else if(/Failed to fetch|NetworkError/i.test(m))m='Could not reach Supabase. Check internet and project URL.';toast(m);}
+async function configureCloud(){
+  const url=String(document.getElementById('cloudUrl')?.value||'').trim().replace(/\/$/,'');
+  const key=String(document.getElementById('cloudPublishableKey')?.value||'').trim();
+  if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)){toast('Enter your Supabase project URL.');return;}
+  if(key.length<20){toast('Enter your Supabase publishable key.');return;}
+  if(!window.supabase?.createClient){toast('Cloud library is not loaded. Reopen the app while online.');return;}
+  localStorage.setItem(CLOUD_CONFIG_KEY,JSON.stringify({url,key}));
+  cloudClient=window.supabase.createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+  try{const {data,error}=await cloudClient.auth.getSession();if(error)throw error;cloudUser=data.session?.user||null;if(cloudUser)await attachAccount();else{renderCloudPanel();setCloudStatus('Cloud configured · sign in');toast('Cloud project connected. Sign in or create an account.');}}catch(e){showCloudError(e);}
+}
+async function signUpCloud(){
+  const email=String(document.getElementById('cloudEmail')?.value||'').trim();const password=String(document.getElementById('cloudPassword')?.value||'');const name=String(document.getElementById('cloudDisplayName')?.value||'').trim();
+  if(!email||!name||password.length<8){toast('Enter name, email and password (8 characters minimum).');return;}
+  try{const {data,error}=await cloudClient.auth.signUp({email,password,options:{data:{display_name:name}}});if(error)throw error;if(!data.session){toast('Account created. Confirm the email, then return to sign in.');return;}cloudUser=data.user;await attachAccount();}catch(e){showCloudError(e);}
+}
+async function signInCloud(){
+  const email=String(document.getElementById('cloudEmail')?.value||'').trim();const password=String(document.getElementById('cloudPassword')?.value||'');
+  if(!email||!password){toast('Enter email and password.');return;}
+  try{const {data,error}=await cloudClient.auth.signInWithPassword({email,password});if(error)throw error;cloudUser=data.user;await attachAccount();}catch(e){showCloudError(e);}
+}
+async function attachAccount(){
+  if(!cloudClient||!cloudUser)return;
+  const {data,error}=await cloudClient.from('household_members').select('household_id,user_id,display_name,role').eq('user_id',cloudUser.id).limit(1).maybeSingle();if(error)throw error;
+  if(!data){cloudHouseholdId=null;cloudMember=null;cloudReady=false;renderCloudPanel();setCloudStatus('Signed in · create or join');return;}
+  cloudHouseholdId=data.household_id;cloudMember=data;localStorage.setItem(CLOUD_LINK_KEY,JSON.stringify({householdId:cloudHouseholdId,userId:cloudUser.id}));
+  await pullSnapshot();await subscribeRealtime();renderAll();renderCloudPanel();setCloudStatus('Shared live · connected',true);toast('Our Home family data is connected.');
+}
+async function createHousehold(){
+  const name=String(document.getElementById('cloudHouseName')?.value||'Our Home').trim()||'Our Home';const display=String(cloudUser?.user_metadata?.display_name||cloudUser?.email?.split('@')[0]||'Owner');
+  try{const {data,error}=await cloudClient.rpc('create_household',{p_household_name:name,p_display_name:display});if(error)throw error;cloudHouseholdId=data;state.settings.household=name;for(const e of state.entries)pendingSync.entries[String(e.id)]={deleted:false,entry:cloneState(e)};for(const a of state.audit)pendingSync.audits[String(a.id)]=cloneState(a);pendingSync.settings=true;persistPending();await attachAccount();toast('Household created. Make an invite code for Ammi and Abu.');}catch(e){showCloudError(e);}
+}
+async function joinHousehold(){
+  const code=String(document.getElementById('cloudJoinCode')?.value||'').trim().toUpperCase();const display=String(cloudUser?.user_metadata?.display_name||cloudUser?.email?.split('@')[0]||'Family member');if(code.length<6){toast('Enter the invite code.');return;}
+  const importLocal=state.entries.length?confirm('This phone has local records. Press OK to merge them into the shared family ledger, or Cancel to use only existing family data.'):false;
+  const localEntries=importLocal?cloneState(state.entries):[],localAudit=importLocal?cloneState(state.audit):[];
+  try{const {data,error}=await cloudClient.rpc('join_household',{p_code:code,p_display_name:display});if(error)throw error;pendingSync={entries:{},audits:{},settings:false};for(const e of localEntries)pendingSync.entries[String(e.id)]={deleted:false,entry:e};for(const a of localAudit)pendingSync.audits[String(a.id)]=a;persistPending();await attachAccount();toast('You joined the shared household.');}catch(e){showCloudError(e);}
+}
+async function loadCloudMembers(){
+  if(!cloudReady||!cloudHouseholdId)return;const host=document.getElementById('cloudMemberList');if(!host)return;
+  const {data,error}=await cloudClient.from('household_members').select('display_name,role').eq('household_id',cloudHouseholdId).order('joined_at');if(error){host.innerHTML='<p class="helper">Could not load family members.</p>';return;}
+  state.members=(data||[]).map(m=>({name:m.display_name,role:m.role[0].toUpperCase()+m.role.slice(1)}));host.innerHTML=(data||[]).map(m=>`<div class="member-row"><span class="avatar">${escapeHTML(m.display_name.slice(0,1).toUpperCase())}</span><div><strong>${escapeHTML(m.display_name)}</strong><small>Separate secure account</small></div><span class="member-role">${escapeHTML(m.role)}</span></div>`).join('');persistLocal();
+}
+async function makeInvite(){
+  const role=document.getElementById('cloudInviteRole')?.value||'member';try{const {data,error}=await cloudClient.rpc('create_join_code',{p_role:role});if(error)throw error;const host=document.getElementById('cloudInviteResult');if(host)host.innerHTML=`<div class="invite-code"><strong>${escapeHTML(data)}</strong><button class="small-outline" id="copyCloudInvite">Copy code</button><small>One use · expires in 7 days · send privately</small></div>`;document.getElementById('copyCloudInvite')?.addEventListener('click',()=>{if(navigator.clipboard?.writeText)navigator.clipboard.writeText(String(data)).then(()=>toast('Invite code copied.')).catch(()=>toast('Invite code: '+data));else toast('Invite code: '+data);});}catch(e){showCloudError(e);}
+}
+async function signOutCloud(){
+  if(Object.keys(pendingSync.entries||{}).length||Object.keys(pendingSync.audits||{}).length||pendingSync.settings){await flushPending();if(Object.keys(pendingSync.entries||{}).length||Object.keys(pendingSync.audits||{}).length||pendingSync.settings){toast('Sync pending. Reconnect to internet before signing out.');return;}}
+  try{if(cloudChannel)await cloudClient.removeChannel(cloudChannel);await cloudClient.auth.signOut();}catch(_){}
+  cloudUser=null;cloudHouseholdId=null;cloudMember=null;cloudReady=false;cloudChannel=null;localStorage.removeItem(CLOUD_LINK_KEY);pendingSync={entries:{},audits:{},settings:false};persistPending();state=defaultState();persistLocal();renderAll();renderCloudPanel();setCloudStatus('Signed out · local only');toast('Signed out and cleared the shared cache from this phone.');
+}
+function entryToRow(e){return {household_id:cloudHouseholdId,entry_id:String(e.id),category:e.category,title:e.title,amount:Number(e.amount||0),items:e.items||[],entry_date:e.date,member_name:e.member||state.currentMember,meta:e.meta||{},created_by:cloudUser.id,created_at:e.createdAt||new Date().toISOString(),updated_at:e.updatedAt||new Date().toISOString(),deleted:false};}
+function rowToEntry(r){return {id:r.entry_id,category:r.category,title:r.title,amount:Number(r.amount||0),items:r.items||[],date:r.entry_date,member:r.member_name,createdAt:r.created_at,updatedAt:r.updated_at,meta:r.meta||{},createdBy:r.created_by};}
+function auditToRow(a){return {household_id:cloudHouseholdId,audit_id:String(a.id),action:a.action,entry_title:a.entryTitle,category:a.category,by_name:a.by,actor_id:cloudUser.id,at:a.at||new Date().toISOString()};}
+function rowToAudit(a){return {id:a.audit_id,action:a.action,entryTitle:a.entry_title,category:a.category,by:a.by_name,at:a.at};}
+async function pullSnapshot(){
+  const [er,ar,sr,mr]=await Promise.all([
+    cloudClient.from('household_entries').select('*').eq('household_id',cloudHouseholdId).eq('deleted',false).order('entry_date',{ascending:false}),
+    cloudClient.from('household_audit').select('*').eq('household_id',cloudHouseholdId).order('at',{ascending:false}).limit(500),
+    cloudClient.from('household_settings').select('settings').eq('household_id',cloudHouseholdId).maybeSingle(),
+    cloudClient.from('household_members').select('display_name,role').eq('household_id',cloudHouseholdId).order('joined_at')
+  ]);for(const r of [er,ar,sr,mr])if(r.error)throw r.error;
+  const em=new Map((er.data||[]).map(r=>[String(r.entry_id),rowToEntry(r)]));for(const [k,op] of Object.entries(pendingSync.entries||{})){if(op.deleted)em.delete(k);else if(op.entry)em.set(k,op.entry);}
+  const am=new Map((ar.data||[]).map(r=>[String(r.audit_id),rowToAudit(r)]));for(const [k,a] of Object.entries(pendingSync.audits||{}))am.set(k,a);
+  const localSettings=cloneState(state.settings);const easy=!!localSettings.easyMode;state.entries=[...em.values()];state.audit=[...am.values()].sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,500);state.settings={...localSettings,...(sr.data?.settings||{}),easyMode:easy};if(pendingSync.settings)state.settings={...state.settings,...localSettings};state.members=(mr.data||[]).map(m=>({name:m.display_name,role:m.role[0].toUpperCase()+m.role.slice(1)}));state.currentMember=cloudMember?.display_name||state.currentMember;persistLocal();cloudReady=true;await flushPending();
+}
+async function flushPending(){
+  if(cloudPushRunning||!cloudReady||!navigator.onLine||!cloudClient||!cloudHouseholdId||!cloudUser)return;cloudPushRunning=true;
+  try{
+    for(const [key,op] of Object.entries({...pendingSync.entries})){
+      const opFingerprint=JSON.stringify(op);
+      if(op.deleted){const {error}=await cloudClient.from('household_entries').update({deleted:true,updated_at:op.updatedAt||new Date().toISOString()}).eq('household_id',cloudHouseholdId).eq('entry_id',key);if(error)throw error;}
+      else if(op.entry){const row=entryToRow(op.entry);const {data:old,error:findError}=await cloudClient.from('household_entries').select('id').eq('household_id',cloudHouseholdId).eq('entry_id',key).maybeSingle();if(findError)throw findError;let r;if(old)r=await cloudClient.from('household_entries').update({category:row.category,title:row.title,amount:row.amount,items:row.items,entry_date:row.entry_date,member_name:row.member_name,meta:row.meta,updated_at:row.updated_at,deleted:false}).eq('household_id',cloudHouseholdId).eq('entry_id',key);else r=await cloudClient.from('household_entries').insert(row);if(r.error)throw r.error;}
+      if(JSON.stringify(pendingSync.entries[key])===opFingerprint)delete pendingSync.entries[key];persistPending();
+    }
+    for(const [key,a] of Object.entries({...pendingSync.audits})){const {error}=await cloudClient.from('household_audit').insert(auditToRow(a));if(error&&error.code!=='23505')throw error;if(JSON.stringify(pendingSync.audits[key])===JSON.stringify(a))delete pendingSync.audits[key];persistPending();}
+    if(pendingSync.settings){const {error}=await cloudClient.from('household_settings').upsert({household_id:cloudHouseholdId,settings:state.settings,updated_by:cloudUser.id,updated_at:new Date().toISOString()},{onConflict:'household_id'});if(error)throw error;pendingSync.settings=false;persistPending();}
+    setCloudStatus('Shared live · synced',true);
+  }catch(e){setCloudStatus('Offline · sync pending');console.warn('Our Home sync retry:',e?.message||e);}finally{cloudPushRunning=false;}
+}
+async function subscribeRealtime(){
+  if(cloudChannel)try{await cloudClient.removeChannel(cloudChannel);}catch(_){}cloudReady=true;
+  cloudChannel=cloudClient.channel('our-home-'+cloudHouseholdId)
+   .on('postgres_changes',{event:'*',schema:'public',table:'household_entries',filter:`household_id=eq.${cloudHouseholdId}`},p=>{const r=p.new||p.old;if(!r?.entry_id)return;const key=String(r.entry_id);if(pendingSync.entries[key])return;const i=state.entries.findIndex(e=>String(e.id)===key);if(r.deleted){if(i>=0)state.entries.splice(i,1);}else{const x=rowToEntry(r);if(i<0)state.entries.push(x);else if(String(state.entries[i].updatedAt||'')<=String(x.updatedAt||''))state.entries[i]=x;}persistLocal();renderAll();if(r.created_by!==cloudUser.id)toast(`${r.member_name||'A family member'} updated the ledger.`);})
+   .on('postgres_changes',{event:'INSERT',schema:'public',table:'household_audit',filter:`household_id=eq.${cloudHouseholdId}`},p=>{const a=rowToAudit(p.new);if(!state.audit.some(x=>String(x.id)===String(a.id))){state.audit.unshift(a);state.audit=state.audit.slice(0,500);persistLocal();renderActivity();}})
+   .on('postgres_changes',{event:'UPDATE',schema:'public',table:'household_settings',filter:`household_id=eq.${cloudHouseholdId}`},p=>{if(pendingSync.settings)return;const easy=state.settings.easyMode;state.settings={...state.settings,...p.new.settings,easyMode:easy};persistLocal();renderAll();toast('Household settings updated.');})
+   .on('postgres_changes',{event:'INSERT',schema:'public',table:'household_members',filter:`household_id=eq.${cloudHouseholdId}`},()=>loadCloudMembers())
+   .subscribe(status=>{if(status==='SUBSCRIBED')setCloudStatus('Shared live · connected',true);if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')setCloudStatus('Sync connection interrupted');});
+}
+function renderCloudMemberList(){const el=document.getElementById('cloudMemberList');if(!el)return;el.innerHTML=(state.members||[]).map(m=>`<div class="member-row"><span class="avatar">${escapeHTML(m.name.slice(0,1).toUpperCase())}</span><div><strong>${escapeHTML(m.name)}</strong><small>Separate account</small></div><span class="member-role">${escapeHTML(m.role)}</span></div>`).join('');}
+async function loadCloudMembers(){if(!cloudReady)return;const {data,error}=await cloudClient.from('household_members').select('display_name,role').eq('household_id',cloudHouseholdId).order('joined_at');if(error)return;state.members=(data||[]).map(m=>({name:m.display_name,role:m.role[0].toUpperCase()+m.role.slice(1)}));persistLocal();renderCloudMemberList();}
+function renderSettingsCloud(){renderCloudPanel();}
+function loadCloudSdkAndInitialize(){if(window.supabase?.createClient){initializeCloud();return;}if(document.getElementById('ourhome-supabase-sdk'))return;const sc=document.createElement('script');sc.id='ourhome-supabase-sdk';sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';sc.onload=initializeCloud;sc.onerror=()=>{sc.remove();toast('Cloud library did not load. Offline records remain on this phone.');};document.head.appendChild(sc);}
+function initializeCloud(){const cfg=cloudConfig();const u=document.getElementById('cloudUrl'),k=document.getElementById('cloudPublishableKey');if(u)u.value=cfg.url||'';if(k)k.value=cfg.key||'';renderCloudPanel();if(cfg.url&&cfg.key&&window.supabase?.createClient){cloudClient=window.supabase.createClient(cfg.url,cfg.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});cloudClient.auth.getSession().then(async({data,error})=>{if(error)throw error;cloudUser=data.session?.user||null;if(cloudUser)await attachAccount();else setCloudStatus('Cloud configured · sign in');}).catch(showCloudError);}}
+
+document.getElementById('cloudConnectBtn')?.addEventListener('click',configureCloud);
+document.getElementById('cloudActions')?.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='cloudSignIn')await signInCloud();if(b.id==='cloudSignUp')await signUpCloud();if(b.id==='cloudCreateHouse')await createHousehold();if(b.id==='cloudJoinHouse')await joinHousehold();if(b.id==='cloudMakeInvite')await makeInvite();if(b.id==='cloudSignOut')await signOutCloud();});
+window.addEventListener('online',()=>{if(!cloudClient&&cloudConfig().url){loadCloudSdkAndInitialize();return;}if(cloudReady){pullSnapshot().then(()=>{renderAll();setCloudStatus('Shared live · synced',true);}).catch(showCloudError);}else renderHome();});
+window.addEventListener('offline',()=>setCloudStatus(cloudReady?'Offline · changes queued':'Offline · local only'));
