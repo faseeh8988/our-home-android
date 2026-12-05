@@ -1,3 +1,4 @@
+
 name: Build Our Home APK
 
 on:
@@ -12,6 +13,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
@@ -24,8 +26,6 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
-        with:
-          packages: ''
 
       - name: Install Android platform and build tools
         run: sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
@@ -42,9 +42,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Our-Home-Android-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
-          retention-days: 30
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
